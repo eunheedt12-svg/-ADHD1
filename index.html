@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Report · 디지털 시대 아동 생활시간 변화 &amp; ADHD 지원 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Corporate Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">BR</span>
+        <span>ADHD Business Report</span>
+      </a>
+
+      <nav aria-label="주 메뉴">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#media">모션그래픽 &amp; PDF</a></li>
+          <li><a href="#metrics">핵심 지표</a></li>
+          <li><a href="#trends">생활시간 추이</a></li>
+          <li><a href="#policy">정책·제도화</a></li>
+          <li><a href="#action">가정·DTx 실천</a></li>
+          <li><a href="#roadmap">연계 로드맵</a></li>
+        </ul>
+      </nav>
+
+      <div class="btn-group">
+        <a
+          href="assets/ADHD_자료_통합_요약_시각화.pdf"
+          download="ADHD_자료_통합_요약_시각화.pdf"
+          class="btn btn-yellow btn-sm"
+          aria-label="ADHD 자료 통합 요약 시각화 PDF 다운로드"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          PDF 다운로드
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
+          MENU
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Cover Section (Pattern 1: Oversized Gray Circle + Yellow Ring Arc + Dark Circle) -->
+    <section class="section hero-section">
+      <div class="gray-circle-backdrop hero-circle-left" aria-hidden="true"></div>
+      <div class="hero-dark-circle" aria-hidden="true"></div>
+      <svg class="ring-arc ring-arc-tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="95" stroke="#FFC107" stroke-width="22"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">2000~2026 통합 분석 리포트</span>
+            <span class="micro-label">DIGITAL ERA CHILD &amp; ADHD REPORT</span>
+            <h1 class="display-title">디지털 시대 아동 생활시간과<br />ADHD 지원 전략</h1>
+            <p class="section-desc" style="margin-bottom: 28px;">
+              초등학령기(만 6~12세) 아동의 디지털 이용 시간 급증과 실외활동 축소 추이, 소아 ADHD 디지털 치료기기(DTx) 제도화 흐름, 가정·학교·전문기관 실천 방안을 명쾌하게 정리했습니다.
+            </p>
+            <div class="btn-group">
+              <a href="#media" class="btn btn-charcoal" id="heroPlayBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC107" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                모션그래픽 영상 재생
+              </a>
+              <a
+                href="assets/ADHD_자료_통합_요약_시각화.pdf"
+                download="ADHD_자료_통합_요약_시각화.pdf"
+                class="btn btn-yellow"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                요약 시각화 PDF 다운로드
+              </a>
+            </div>
+          </div>
+
+          <!-- Pattern 2 Style Contents Card -->
+          <div class="hero-summary-card">
+            <span class="micro-label" style="margin-bottom: 6px;">CONTENTS</span>
+            <h2 style="font-size: 1.35rem; font-weight: 800;">리포트 핵심 구성</h2>
+            <ul class="contents-list">
+              <li><span class="contents-num">01</span><span>모션그래픽 영상 &amp; 시각화 요약 PDF</span></li>
+              <li><span class="contents-num">02</span><span>2000~2026 아동 생활시간 변화 데이터</span></li>
+              <li><span class="contents-num">03</span><span>디지털 치료기기(DTx) 정책 및 실태조사</span></li>
+              <li><span class="contents-num">04</span><span>가정·학교·전문기관 4단계 실천 로드맵</span></li>
+            </ul>
+            <span class="dot-yellow" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Media & PDF Download Hub (Pattern 4 Overlap Style) -->
+    <section class="section section-gray" id="media">
+      <svg class="ring-arc ring-arc-br" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="95" stroke="#FFC107" stroke-width="20"/>
+      </svg>
+
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">MEDIA &amp; DOWNLOAD</span>
+          <h2 class="section-title">모션그래픽 영상 재생 &amp; 시각화 PDF 다운로드</h2>
+          <p class="section-desc">
+            발표 핵심 내용을 담은 MP4 모션그래픽을 웹에서 바로 재생하고, 시각화 요약 PDF 리포트를 다운로드하세요.
+          </p>
+        </div>
+
+        <div class="media-grid">
+          <!-- MP4 Video Player -->
+          <div class="video-panel">
+            <div class="video-wrapper">
+              <video
+                id="motionVideo"
+                controls
+                preload="metadata"
+                playsinline
+              >
+                <source src="assets/ADHD_발표자료_Desing1_모션그래픽.mp4" type="video/mp4" />
+                브라우저가 HTML5 MP4 재생을 지원하지 않습니다.
+                <a href="assets/ADHD_발표자료_Desing1_모션그래픽.mp4" download>영상 다운로드</a>
+              </video>
+            </div>
+            <div class="video-toolbar">
+              <div>
+                <h3>ADHD 발표자료 모션그래픽</h3>
+                <p>ADHD_발표자료_Desing1_모션그래픽.mp4</p>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-yellow btn-sm" id="togglePlayBtn">재생</button>
+                <button type="button" class="btn btn-white btn-sm" id="restartVideoBtn">처음부터</button>
+                <button type="button" class="btn btn-white btn-sm" id="speedVideoBtn">1.0x</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PDF Download Card -->
+          <div class="pdf-panel">
+            <div>
+              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px;">
+                <div class="icon-badge icon-badge-yellow">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="micro-label" style="margin-bottom: 2px;">REPORT DOCUMENT</span>
+                  <h3 style="font-size: 1.2rem; font-weight: 800;">통합 요약 시각화 PDF</h3>
+                </div>
+              </div>
+              <p class="section-desc" style="font-size: 0.94rem;">
+                통계청 생활시간조사 기반 26년 변화 추이, DTx 혁신의료기술 등재 현황, 가정 내 4가지 해결책 및 상황별 연계 로드맵이 수록되어 있습니다.
+              </p>
+            </div>
+
+            <div class="pdf-file-box">
+              <div class="icon-badge icon-badge-charcoal" style="width: 44px; height: 44px; font-size: 0.78rem; font-weight: 800;">
+                PDF
+              </div>
+              <div style="min-width: 0;">
+                <div style="font-weight: 700; font-size: 0.92rem; word-break: break-all;">
+                  ADHD_자료_통합_요약_시각화.pdf
+                </div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">
+                  클릭 시 즉시 다운로드 · Web1 폴더 내장
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="assets/ADHD_자료_통합_요약_시각화.pdf"
+              download="ADHD_자료_통합_요약_시각화.pdf"
+              class="btn btn-yellow"
+              style="width: 100%;"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              ADHD_자료_통합_요약_시각화.pdf 다운로드
+            </a>
+            <span class="pdf-panel-accent" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5-Column Icon Grid (Pattern 3: Yellow <-> Charcoal Alternating Badges) -->
+    <section class="section" id="metrics">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">KEY INDICATORS</span>
+          <h2 class="section-title">한눈에 보는 2026 핵심 지표</h2>
+          <p class="section-desc">
+            초등학령기 아동의 디지털 이용 급증과 신체활동 감소, 그리고 새로운 의료·정책 전환점을 5가지 핵심 수치로 요약합니다.
+          </p>
+        </div>
+
+        <div class="five-col-grid">
+          <div class="metric-tile">
+            <div class="icon-badge icon-badge-yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <div class="metric-value">175분</div>
+            <div class="metric-label">스마트기기·인터넷<br />(2000년 대비 4.6배↑)</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="icon-badge icon-badge-charcoal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 15"/>
+              </svg>
+            </div>
+            <div class="metric-value">174분</div>
+            <div class="metric-label">방과 후 학습·숙제<br />(역대 최고 수준↑)</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="icon-badge icon-badge-yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z"/>
+              </svg>
+            </div>
+            <div class="metric-value">29분</div>
+            <div class="metric-label">실외 놀이·스포츠<br />(절반 이하 축소↓)</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="icon-badge icon-badge-charcoal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <div class="metric-value">2026.02</div>
+            <div class="metric-label">소아 ADHD DTx<br />의료 현장 처방 개시</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="icon-badge icon-badge-yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="metric-value">15,000명</div>
+            <div class="metric-label">전국 학생 AI·ADHD<br />최초 실태조사</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Vertical Bar Chart + Highlight Card (Pattern 6) -->
+    <section class="section section-gray" id="trends">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">DATA ANALYSIS · 2000~2026</span>
+          <h2 class="section-title">아동 생활시간 분포 및 구조적 변화</h2>
+          <p class="section-desc">
+            통계청 「생활시간조사(1999~2024)」 및 「아동종합실태조사」 평일 기준 데이터를 통해 디지털 활동과 신체활동의 역전 현상을 확인합니다.
+          </p>
+        </div>
+
+        <div class="chart-split">
+          <div class="highlight-card">
+            <div>
+              <span class="micro-label" style="margin-bottom: 8px;">STRUCTURAL SHIFT</span>
+              <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 12px;">시기별 3단계 매체 전환</h3>
+              <p class="section-desc" style="font-size: 0.94rem;">
+                1기(2000~2006) PC·인터넷 보급을 시작으로, 2기(2010~2015) 스마트폰 대중화를 거쳐, 3기(2020~2026) 원격수업·숏폼·생성형 AI가 일상화되며 활동 양극화가 고착화되었습니다.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="dot-yellow"></span>
+                <span><strong>디지털 기기:</strong> 38분 → 175분 (약 2시간 55분)</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="dot-charcoal"></span>
+                <span><strong>실외·대면 교제:</strong> 실외 29분, 교제 31분으로 절반 이하 축소</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div>
+              <h3 style="font-size: 1.15rem; font-weight: 800;">스마트기기 이용 vs 실외 놀이·스포츠 (일평균 분)</h3>
+            </div>
+
+            <div class="bar-chart" role="img" aria-label="2000년부터 2026년까지 스마트기기와 실외놀이 시간 비교 막대 차트">
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="bar bar-yellow" style="height: 36px;"><span class="bar-val">38</span></div>
+                  <div class="bar bar-charcoal" style="height: 58px;"><span class="bar-val">62</span></div>
+                </div>
+                <span class="bar-year">2000년</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="bar bar-yellow" style="height: 90px;"><span class="bar-val">95</span></div>
+                  <div class="bar bar-charcoal" style="height: 37px;"><span class="bar-val">39</span></div>
+                </div>
+                <span class="bar-year">2010년</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="bar bar-yellow" style="height: 148px;"><span class="bar-val">158</span></div>
+                  <div class="bar bar-charcoal" style="height: 25px;"><span class="bar-val">26</span></div>
+                </div>
+                <span class="bar-year">2020년</span>
+              </div>
+              <div class="bar-group">
+                <div class="bar-pair">
+                  <div class="bar bar-yellow" style="height: 164px;"><span class="bar-val">175</span></div>
+                  <div class="bar bar-charcoal" style="height: 28px;"><span class="bar-val">29</span></div>
+                </div>
+                <span class="bar-year">2026년</span>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-box" style="background: var(--color-yellow);"></span>컴퓨터·인터넷·스마트기기</span>
+              <span class="legend-item"><span class="legend-box" style="background: var(--color-charcoal);"></span>실외 놀이·스포츠</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Data Table -->
+        <div class="corp-table-card">
+          <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 16px;">주요 활동별 일평균 시간 분포 (평일 기준)</h3>
+          <table class="corp-table">
+            <thead>
+              <tr>
+                <th>활동 영역</th>
+                <th>2000년</th>
+                <th>2010년</th>
+                <th>2020년</th>
+                <th>2026년</th>
+                <th>변화 요약 (2000 → 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>학교 학습</td>
+                <td>255분</td>
+                <td>235분</td>
+                <td>215분</td>
+                <td>222분</td>
+                <td><span class="pill-gray">소폭 감소</span></td>
+              </tr>
+              <tr>
+                <td>방과 후 학습 (학원·숙제)</td>
+                <td>110분</td>
+                <td>150분</td>
+                <td>162분</td>
+                <td>174분</td>
+                <td><span class="pill-yellow">역대 최고 수준 증가</span></td>
+              </tr>
+              <tr>
+                <td>TV·방송 시청</td>
+                <td>125분</td>
+                <td>92분</td>
+                <td>58분</td>
+                <td>42분</td>
+                <td><span class="pill-gray">대폭 감소</span></td>
+              </tr>
+              <tr>
+                <td>컴퓨터·인터넷·스마트기기</td>
+                <td>38분</td>
+                <td>95분</td>
+                <td>158분</td>
+                <td><strong>175분</strong></td>
+                <td><span class="pill-yellow">4.6배 급증 (2시간 55분)</span></td>
+              </tr>
+              <tr>
+                <td>실외 놀이·스포츠</td>
+                <td>62분</td>
+                <td>39분</td>
+                <td>26분</td>
+                <td><strong>29분</strong></td>
+                <td><span class="pill-gray">절반 이하로 축소</span></td>
+              </tr>
+              <tr>
+                <td>기타 여가·교제</td>
+                <td>50분</td>
+                <td>39분</td>
+                <td>31분</td>
+                <td><strong>31분</strong></td>
+                <td><span class="pill-gray">절반 이하로 축소</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 3-Column Circular Icons + Yellow Summary Cards (Pattern 5) -->
+    <section class="section" id="policy">
+      <svg class="ring-arc ring-arc-tr" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="95" stroke="#FFC107" stroke-width="18"/>
+      </svg>
+
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">POLICY &amp; INSTITUTIONALIZATION</span>
+          <h2 class="section-title">디지털 시대 ADHD 지원 정책 및 제도화 흐름</h2>
+          <p class="section-desc">
+            전국 실태조사와 혁신의료기술 등재, 지역 교육청 실증을 통해 지원 체계가 정교화되고 있습니다.
+          </p>
+        </div>
+
+        <div class="three-yellow-grid">
+          <div class="yellow-feature-col">
+            <div class="circle-visual">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <div class="yellow-card">
+              <h3>전국 학생 AI·ADHD 첫 실태조사</h3>
+              <p>
+                2026년 9월 보도된 성평등가족부 「청소년 매체이용 실태조사」에서 초·중·고교생 약 1만 5,000명을 대상으로 생성형 AI 이용과 ADHD 치료제 복용 경험·입수 경로를 최초 조사했습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="yellow-feature-col">
+            <div class="circle-visual">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="yellow-card">
+              <h3>소아 ADHD DTx 혁신의료기술 등재</h3>
+              <p>
+                2025년 12월 보건복지부 고시 개정으로 인지적 멀티태스킹 훈련 디지털 치료기기가 등재되어, 2026년 2월부터 의료 현장에서 비약물 인지 훈련 대안으로 처방 가능합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="yellow-feature-col">
+            <div class="circle-visual">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div class="yellow-card">
+              <h3>지역 교육청 실증 &amp; 핵심 팩트</h3>
+              <p>
+                대구시교육청·세브란스병원·경북대 의대·하이(기업) 실증에서 개선 효과가 확인되었습니다. 단, 전국 초등 일괄 개입 사업은 없으며 현재 시범 실증 및 의료 처방 연계 단계입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Large Yellow Panel + 3-Row List (Pattern 7) -->
+    <section class="section section-gray" id="action">
+      <div class="container">
+        <div class="panel-split">
+          <div class="big-yellow-panel">
+            <div>
+              <span class="micro-label" style="color: #212121;">PRACTICAL GUIDE</span>
+              <h2 class="section-title" style="margin-bottom: 14px;">가정·학교·전문기관<br />3단계 실천 해결 방안</h2>
+              <p style="font-size: 0.96rem; color: #2B2B2B; line-height: 1.65;">
+                아이의 산만함이나 충동성을 의지 부족이나 훈육 실패로 자책하기보다, 뇌 발달 리듬을 회복시키는 환경 조율과 검증된 과학적 지원 도구의 결합으로 접근해야 합니다.
+              </p>
+            </div>
+            <div style="background: rgba(255,255,255,0.75); border-radius: 12px; padding: 16px; font-size: 0.9rem; font-weight: 700;">
+              일반 오락용 두뇌 게임 앱과 보건당국 심사를 거친 디지털 치료기기(DTx)는 반드시 구분하여 활용하세요.
+            </div>
+          </div>
+
+          <div class="row-list">
+            <div class="row-card">
+              <div class="icon-badge icon-badge-charcoal">01</div>
+              <div>
+                <h3>가정에서 실천하는 4가지 생활·양육 해결책</h3>
+                <p>
+                  ① 하루 30분 이상 실외·신체 놀이 확보 ② 일방적 금지 대신 예측 가능한 디지털 규칙(종료 5분 전 알림·타이머) ③ 지시는 짧고 구체적으로 한 번에 하나씩 ④ 취침 1시간 전 스크린 오프(Screen-Off) 실천.
+                </p>
+              </div>
+            </div>
+
+            <div class="row-card">
+              <div class="icon-badge icon-badge-yellow" style="color: #212121;">02</div>
+              <div>
+                <h3>디지털 치료제(DTx)의 올바른 가정 내 활용</h3>
+                <p>
+                  하루 15~25분 내외(주 5회 권장)로 짧고 규칙적인 루틴을 유지하고 중간 휴식을 지킵니다. 결과를 재촉하지 않고 과정을 격려하며, 집중 지속 여부와 피로감을 기록해 전문의 상담 자료로 활용합니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="row-card">
+              <div class="icon-badge icon-badge-charcoal">03</div>
+              <div>
+                <h3>상황별 맞춤 대응 및 학교·전문기관 연계</h3>
+                <p>
+                  종료 갈등 시 시각적 타이머와 즉각 칭찬을 적용하고 Wee클래스·청소년상담복지센터 코칭을 활용합니다. 과제 집중 어려움은 10~15분 분할 학습과 담임교사 공유로, 지속적 충동 조절 어려움은 전문의 평가로 연결합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 4-Step Process 01.~04. + Bottom Yellow Strip (Pattern 8) -->
+    <section class="section process-section" id="roadmap">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">STEP BY STEP ROADMAP</span>
+          <h2 class="section-title">지속 가능한 성장을 위한 4단계 실행 프로세스</h2>
+          <p class="section-desc">
+            디지털 도구와 제도는 보조 수단이며, 가장 중요한 열쇠는 열린 소통 속에서 아이의 작은 성장을 기다려 주는 부모의 일관된 관찰과 지지입니다.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-circle">01.</div>
+            <h3>관점 전환 &amp; 관찰 기록</h3>
+            <p>수면·신체활동·디지털 종료 갈등·집중 시간을 체계적으로 메모하여 아이의 리듬을 파악합니다.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-circle">02.</div>
+            <h3>생활·디지털 규칙 합의</h3>
+            <p>하루 30분 신체 놀이와 취침 1시간 전 스크린 오프를 가족 공통 루틴으로 자리 잡게 합니다.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-circle">03.</div>
+            <h3>DTx 과학적 인지 훈련</h3>
+            <p>의료진 처방에 따라 하루 15~25분, 주 5회 규칙적으로 훈련하며 과정 중심의 격려를 보냅니다.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-circle">04.</div>
+            <h3>학교·전문의 통합 연계</h3>
+            <p>담임교사·Wee클래스·소아청소년과 전문의와의 협력 속에서 아이에게 맞는 최적의 지원을 이어갑니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-yellow-strip" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Footer / Thanks (Pattern 10) -->
+  <footer class="footer-thanks">
+    <div class="gray-circle-backdrop" style="width: 380px; height: 380px; right: -100px; bottom: -140px;" aria-hidden="true"></div>
+    <svg class="ring-arc ring-arc-tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <circle cx="120" cy="120" r="95" stroke="#FFC107" stroke-width="18"/>
+    </svg>
+
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="kicker">The end</span>
+          <h2 class="display-title" style="margin-bottom: 10px;">Thanks</h2>
+          <p class="section-desc">
+            발표 모션그래픽 영상과 통합 요약 시각화 PDF는 Web1 폴더 내에 함께 패키징되어 언제든 열람 및 다운로드할 수 있습니다.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a
+            href="assets/ADHD_자료_통합_요약_시각화.pdf"
+            download="ADHD_자료_통합_요약_시각화.pdf"
+            class="btn btn-yellow"
+          >
+            시각화 요약 PDF 다운로드
+          </a>
+          <a href="#media" class="btn btn-charcoal">
+            모션그래픽 다시 보기
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>출처: 통계청 「생활시간조사」, 보건복지부, 성평등가족부 「2026년 청소년 매체이용 실태조사」 통합 요약</span>
+        <span>Design System: Geometric Corporate · High Contrast (Desing1.md 적용)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
