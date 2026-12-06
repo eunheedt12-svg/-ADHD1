@@ -233,6 +233,7 @@ a {
   border-radius: var(--radius-badge);
   border: none;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
@@ -278,12 +279,22 @@ a {
   border-bottom: 1px solid #EAECEF;
 }
 
+.site-header .container {
+  max-width: 1320px;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 70px;
+  min-height: 70px;
+}
+
+.header-inner .btn-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 8px;
 }
 
 .brand {
@@ -291,8 +302,10 @@ a {
   align-items: center;
   gap: 10px;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -311,16 +324,18 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
   list-style: none;
+  flex-wrap: nowrap;
 }
 
 .nav-links a {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-muted);
   padding: 6px 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -998,11 +1013,7 @@ a {
   }
 }
 
-@media (max-width: 720px) {
-  :root {
-    --section-pad-y: 60px;
-  }
-
+@media (max-width: 1120px) {
   .nav-links {
     display: none;
     position: absolute;
@@ -1023,6 +1034,12 @@ a {
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-pad-y: 60px;
   }
 
   .five-col-grid,

@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아동 생활시간 변화 KPI 대시보드 · Excel 데이터 시각화</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-backdrop: #F5F6F7;
+      --bg-backdrop-alt: #ECEEF1;
+      --color-yellow: #FFC107;
+      --color-yellow-dark: #FFB300;
+      --color-yellow-soft: #FFF8E1;
+      --color-charcoal: #212121;
+      --text-main: #1A1A1A;
+      --text-muted: #666666;
+      --text-light: #8A8F98;
+      --border-subtle: #E5E7EB;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --font-sans: 'Pretendard', 'Inter', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --c-coral: #EF4444;
+      --c-amber: #F59E0B;
+      --c-emerald: #10B981;
+      --c-blue: #3B82F6;
+      --c-violet: #8B5CF6;
+      --c-slate: #64748B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-backdrop);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--color-charcoal);
+      color: var(--color-yellow);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-backdrop);
+      color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-yellow {
+      background: var(--color-yellow);
+      color: var(--color-charcoal);
+    }
+
+    .btn-yellow:hover {
+      background: var(--color-yellow-dark);
+    }
+
+    .btn-charcoal {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+    }
+
+    .btn-charcoal:hover {
+      background: #333333;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-backdrop);
+    }
+
+    /* Hero & Upload Banner */
+    .hero-banner {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+      padding: 36px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 28px solid rgba(255, 193, 7, 0.16);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 193, 7, 0.18);
+      color: var(--color-yellow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: #D1D5DB;
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .upload-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px dashed rgba(255, 193, 7, 0.55);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-box:hover,
+    .upload-box.dragover {
+      background: rgba(255, 193, 7, 0.12);
+      border-color: var(--color-yellow);
+    }
+
+    .upload-box-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #FFFFFF;
+    }
+
+    .upload-box-desc {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+
+    .upload-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--color-yellow);
+    }
+
+    /* Sticky Control Bar */
+    .control-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+    }
+
+    .control-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .select-input {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-backdrop);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+      border-color: var(--color-charcoal);
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Main Sections */
+    .dash-section {
+      padding: 28px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .badge-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--color-yellow);
+      color: var(--color-charcoal);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.highlight {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+      border-color: var(--color-charcoal);
+    }
+
+    .kpi-card.highlight .kpi-label,
+    .kpi-card.highlight .kpi-sub {
+      color: #CBD5E1;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .delta-up-warn {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .delta-up-good {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .delta-down {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-light);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-backdrop);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      flex: 1;
+    }
+
+    .chart-wrap.tall {
+      height: 340px;
+    }
+
+    .chart-wrap.short {
+      height: 240px;
+    }
+
+    /* Structural Shift / Waffle / Gauge */
+    .struct-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .struct-box {
+      background: var(--bg-backdrop);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .struct-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .struct-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .struct-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-family: 'Montserrat', 'Pretendard', sans-serif;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .waffle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 14px);
+      grid-template-rows: repeat(10, 14px);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .waffle-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: #E5E7EB;
+    }
+
+    .waffle-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .waffle-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .waffle-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Slopegraph SVG */
+    .slope-svg {
+      width: 100%;
+      height: 300px;
+      overflow: visible;
+    }
+
+    /* Heatmap */
+    .heatmap-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 0.82rem;
+    }
+
+    .heatmap-table th {
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .heatmap-table th.row-head {
+      text-align: left;
+      padding-right: 10px;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .heatmap-cell {
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.12s ease;
+    }
+
+    .heatmap-cell:hover {
+      transform: scale(1.06);
+      outline: 2px solid var(--color-charcoal);
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .kpi-table thead th {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+      padding: 11px 12px;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kpi-table thead th:first-child,
+    .kpi-table thead th:last-child {
+      text-align: left;
+    }
+
+    .kpi-table thead th.accent-col {
+      background: var(--color-yellow);
+      color: var(--color-charcoal);
+    }
+
+    .kpi-table tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-table tbody td:first-child {
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .kpi-table tbody tr.total-row {
+      background: var(--color-yellow-soft);
+      font-weight: 800;
+    }
+
+    .kpi-table tbody tr:hover:not(.total-row) {
+      background: var(--bg-backdrop);
+    }
+
+    /* Schema Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .footer-bar {
+      margin-top: 36px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-top,
+      .grid-2,
+      .grid-12,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .struct-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .upload-box,
+      .control-bar,
+      .header-actions {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .card, .kpi-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">KPI</span>
+        <span>아동 생활시간 대시보드</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#sec-kpi">핵심 KPI</a></li>
+        <li><a href="#sec-struct">구조 전환</a></li>
+        <li><a href="#sec-trend">시계열 추이</a></li>
+        <li><a href="#sec-compare">연도 비교</a></li>
+        <li><a href="#sec-multi">다차원 분포</a></li>
+        <li><a href="#sec-heatmap">히트맵·구간</a></li>
+        <li><a href="#sec-table">상세 테이블</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="schemaBtn">엑셀 구조 안내</button>
+        <button type="button" class="btn btn-yellow" id="triggerUploadBtn">엑셀 파일 열기</button>
+        <button type="button" class="btn btn-charcoal" onclick="window.print()">PDF / 인쇄</button>
+        <a href="index.html" class="btn btn-outline">메인 리포트</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-banner" id="top">
+    <div class="container hero-top">
+      <div>
+        <span class="kicker">EXCEL AUTO-PARSER · 15+ INTERACTIVE VISUALIZATIONS</span>
+        <h1 class="hero-title" id="dashTitle">핵심 생활시간 변화 KPI 및 추이 대시보드</h1>
+        <p class="hero-sub" id="dashSubtitle">
+          초등학령기(만 6~12세) 평일 일평균 시간(분) 데이터를 기반으로 15종 이상의 다차원 시각화를 자동 생성합니다. 동일한 구조의 엑셀(.xlsx/.xls/.csv)을 업로드하면 즉시 대시보드가 갱신됩니다.
+        </p>
+      </div>
+
+      <div class="upload-box" id="dropZone" role="button" tabindex="0" aria-label="엑셀 파일 업로드 영역">
+        <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" hidden />
+        <div class="upload-box-title">엑셀 파일 드래그 &amp; 드롭 또는 클릭하여 업로드</div>
+        <div class="upload-box-desc">지원 형식: .xlsx, .xls, .csv (시트: 핵심_KPI_지표 / 2000_2026_추이분석)</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <span class="btn btn-yellow" style="padding:7px 14px; font-size:0.82rem;">파일 선택하기</span>
+          <button type="button" class="btn btn-outline" id="resetSampleBtn" style="padding:7px 14px; font-size:0.82rem;">기본 데이터 복원</button>
+        </div>
+        <div class="upload-meta" id="fileStatus">현재 데이터: 기본 내장 샘플 (아동_생활시간_변화_KPI_및_추이분석.xlsx 기준)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="control-bar">
+    <div class="container control-inner">
+      <div class="control-group">
+        <span class="control-label">비교 기준 연도</span>
+        <select id="baseYearSelect" class="select-input" aria-label="시작 연도"></select>
+        <span style="font-weight:800; color:var(--text-muted);">→</span>
+        <select id="targetYearSelect" class="select-input" aria-label="비교 연도"></select>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">활동 영역 필터</span>
+        <div class="filter-chips" id="activityChips"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. Executive KPI Cards -->
+    <section class="dash-section" id="sec-kpi">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">1</span> 핵심 KPI 요약 지표</h2>
+        <span class="section-note" id="kpiRangeNote">2000년 대비 2026년 변화</span>
+      </div>
+      <div class="kpi-grid" id="kpiCardsGrid"></div>
+    </section>
+
+    <!-- 2. Structural Shift: Waffle + Gauges + Slopegraph -->
+    <section class="dash-section" id="sec-struct">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">2</span> 핵심 구조 전환 &amp; 순위 역전 분석</h2>
+        <span class="section-note">실내·화면 중심 시간 vs 실외·대면 활동 비중 및 활동 순위 이동</span>
+      </div>
+      <div class="grid-12">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">실내·화면 중심 vs 실외·대면 구조 전환 (와플 &amp; 게이지)</div>
+              <div class="card-subtitle">종료 연도 전체 주요 활동 시간 중 100칸 비율 분포</div>
+            </div>
+            <span class="card-tag">시각화 #1 · #2</span>
+          </div>
+          <div class="struct-pair" id="structuralGauges"></div>
+          <div class="waffle-wrap">
+            <div class="waffle-grid" id="waffleGrid" aria-label="100칸 비율 와플 차트"></div>
+            <div class="waffle-legend" id="waffleLegend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">활동별 순위 역전 슬로프 그래프 (Slopegraph)</div>
+              <div class="card-subtitle">시작 연도에서 종료 연도로의 일평균 시간(분) 순위 교차</div>
+            </div>
+            <span class="card-tag">시각화 #3</span>
+          </div>
+          <svg id="slopeSvg" class="slope-svg" viewBox="0 0 480 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Time-Series Trends -->
+    <section class="dash-section" id="sec-trend">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">3</span> 장기 시계열 추이 (2000~2026)</h2>
+        <span class="section-note">연도별 절대 시간(분) 추이, 100% 구성비 변화, 연도별 총합 누적</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">활동 영역별 다중 추이 곡선 (Multi-Line)</div>
+              <div class="card-subtitle">스마트기기·방과후 학습 상승세와 TV·실외놀이 하락세 교차</div>
+            </div>
+            <span class="card-tag">시각화 #4</span>
+          </div>
+          <div class="chart-wrap tall"><canvas id="chartLineTrend"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">연도별 생활시간 100% 구성비 변화 (Stacked Area)</div>
+              <div class="card-subtitle">전체 활동 시간 내 각 영역이 차지하는 비중(%)의 구조적 이동</div>
+            </div>
+            <span class="card-tag">시각화 #5</span>
+          </div>
+          <div class="chart-wrap tall"><canvas id="chartStackedArea"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">연도별 주요 활동 총합 누적 막대 (Stacked Bar)</div>
+            <div class="card-subtitle">연도별 총 활동 시간(분) 합계 및 영역별 누적 기여도</div>
+          </div>
+          <span class="card-tag">시각화 #6</span>
+        </div>
+        <div class="chart-wrap short"><canvas id="chartStackedBar"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 4. Period Comparison & Delta -->
+    <section class="dash-section" id="sec-compare">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">4</span> 기준 연도 대비 증감 &amp; 성장률 비교</h2>
+        <span class="section-note">선택된 두 연도 간의 절대량, 증감(분), 증감률(%) 비교</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">연도 간 일평균 시간 비교 (Grouped Bar)</div>
+              <div class="card-subtitle">시작 연도 vs 종료 연도 (단위: 분)</div>
+            </div>
+            <span class="card-tag">시각화 #7</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartGroupedBar"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">활동별 절대 증감(분) (Diverging Bar)</div>
+              <div class="card-subtitle">증가(+) 및 감소(-) 시간 순증감 크기</div>
+            </div>
+            <span class="card-tag">시각화 #8</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartDeltaBar"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">증감률(%) 순위 비교 (Horizontal Bar)</div>
+              <div class="card-subtitle">변화 폭이 가장 큰 활동 순위 정렬</div>
+            </div>
+            <span class="card-tag">시각화 #9</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartGrowthRate"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Multi-dimensional Distribution -->
+    <section class="dash-section" id="sec-multi">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">5</span> 다차원 비중 · 균형 · 사분면 분포</h2>
+        <span class="section-note">도넛 비중 비교, 레이더 균형도, 4사분면 버블 분석, 방사형 분포</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">시작 연도 vs 종료 연도 비중 비교 (Dual Donut)</div>
+              <div class="card-subtitle">생활시간 포트폴리오의 중심 이동 비교</div>
+            </div>
+            <span class="card-tag">시각화 #10 · #11</span>
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="chart-wrap short"><canvas id="chartDonutBase"></canvas></div>
+            <div class="chart-wrap short"><canvas id="chartDonutTarget"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">생활시간 균형 레이더 (Radar Chart)</div>
+              <div class="card-subtitle">여섯 영역의 균형 다각형 변화 (단위: 분)</div>
+            </div>
+            <span class="card-tag">시각화 #12</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">비중(%) × 증감률(%) 4사분면 버블 차트</div>
+              <div class="card-subtitle">X축: 종료연도 비중(%) · Y축: 증감률(%) · 크기: 일평균 시간(분)</div>
+            </div>
+            <span class="card-tag">시각화 #13</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartBubble"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">종료 연도 방사형 면적 분포 (Polar Area)</div>
+              <div class="card-subtitle">각 활동 영역이 차지하는 체감 비중의 방사형 표현</div>
+            </div>
+            <span class="card-tag">시각화 #14</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartPolar"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Heatmap & Period Transition -->
+    <section class="dash-section" id="sec-heatmap">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">6</span> 연도×활동 히트맵 &amp; 시기별 전환 구간</h2>
+        <span class="section-note">전 시점 수치 밀도 히트맵 및 1기·2기·3기 핵심 전환 지표</span>
+      </div>
+      <div class="grid-12">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">연도 × 활동 영역 시간 히트맵 매트릭스 (분)</div>
+              <div class="card-subtitle">색상이 진할수록 해당 활동에 소비한 시간이 높음</div>
+            </div>
+            <span class="card-tag">시각화 #15</span>
+          </div>
+          <div class="table-wrap" id="heatmapContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">시기별 구조적 전환 분석 (1기 · 2기 · 3기)</div>
+              <div class="card-subtitle">구간별 시작치 vs 종료치 및 구간 증감률(%)</div>
+            </div>
+            <span class="card-tag">시각화 #16</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartPhases"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Detailed Table with Sparklines -->
+    <section class="dash-section" id="sec-table">
+      <div class="section-head">
+        <h2 class="section-title"><span class="badge-num">7</span> 인라인 스파크라인 상세 KPI 테이블</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="section-note">열 헤더를 클릭하면 정렬됩니다</span>
+          <button type="button" class="btn btn-outline" id="exportCsvBtn" style="padding:6px 12px; font-size:0.8rem;">CSV 내보내기</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="kpi-table" id="detailTable">
+            <thead>
+              <tr>
+                <th data-sort="name">활동 영역 ↕</th>
+                <th data-sort="base">시작 연도 (분) ↕</th>
+                <th data-sort="target" class="accent-col">종료 연도 (분) ↕</th>
+                <th data-sort="diff">증감 (분) ↕</th>
+                <th data-sort="pct" class="accent-col">증감률 (%) ↕</th>
+                <th data-sort="mult">배수 (배) ↕</th>
+                <th data-sort="share" class="accent-col">비중 (%) ↕</th>
+                <th>전체 추이 스파크라인</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>출처: 통계청 「생활시간조사」 및 보건복지부 「아동종합실태조사」 (평일 기준) · Excel 업로드 자동 분석</span>
+      <span>Web1 Corporate Dashboard · SheetJS + Chart.js</span>
+    </footer>
+  </main>
+
+  <!-- Schema Guide Modal -->
+  <div class="modal-backdrop" id="schemaModal" role="dialog" aria-modal="true" aria-labelledby="schemaModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="schemaModalTitle" style="font-size:1.15rem; font-weight:800;">지원하는 엑셀 파일 데이터 구조 안내</h3>
+        <button type="button" class="btn btn-outline" id="closeModalBtn" style="padding:5px 10px;">닫기</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+        첨부해주신 <code>아동_생활시간_변화_KPI_및_추이분석.xlsx</code> 구조를 기준으로 자동 파싱하며, 시트 이름이 다르더라도 헤더 열 이름(<code>활동 영역</code>, 연도 <code>2000년</code> 등)을 자동 인식합니다.
+      </p>
+      <div style="background:var(--bg-backdrop); padding:14px; border-radius:10px; font-size:0.83rem; margin-bottom:12px;">
+        <strong>시트 1: 핵심_KPI_지표</strong><br />
+        • 행 4 헤더: <code>활동 영역 | 2000년 (분) | 2026년 (분) | 증감 (분) | 증감률 (%) | 배수 (배) | 2026년 비중 (%)</code><br />
+        • 행 5~10: 활동별 수치 / 행 11: <code>주요 활동 합계</code><br />
+        • 행 13~16: <code>핵심 구조 변화 지표</code> (실내 학습+스마트기기 합계, 화면 중심 시간 환산, 실외 놀이+대면 교제 합계)
+      </div>
+      <div style="background:var(--bg-backdrop); padding:14px; border-radius:10px; font-size:0.83rem;">
+        <strong>시트 2: 2000_2026_추이분석</strong><br />
+        • 행 4 헤더: <code>활동 영역 | 2000년 | 2003년 | ... | 2026년 | 기간 평균 | 증감 | 증감률 (%)</code><br />
+        • 행 5~10: 연도별 시계열 수치 / 행 11: <code>주요 활동 총합 (분)</code><br />
+        • 행 13~19: <code>시기별 구조적 전환 분석</code> (구간명, 핵심 지표, 시작치, 종료치, 구간 증감, 구간 증감률)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Default Dataset (exact match with 아동_생활시간_변화_KPI_및_추이분석.xlsx)
+    // =========================================================================
+    const DEFAULT_DATASET = {
+      fileName: '기본 내장 샘플 (아동_생활시간_변화_KPI_및_추이분석.xlsx)',
+      title: '핵심 생활시간 변화 KPI 지표 (2000년 vs 2026년)',
+      subtitle: '기준: 초등학령기(만 6~12세) 평일 일평균 시간(분) · 통계청 「생활시간조사」 및 보건복지부 「아동종합실태조사」',
+      years: ['2000년', '2003년', '2006년', '2010년', '2015년', '2020년', '2024년', '2026년'],
+      activities: [
+        { name: '스마트기기·인터넷', series: [38, 62, 78, 95, 122, 158, 168, 175] },
+        { name: '방과 후 학습 (학원·숙제)', series: [110, 128, 145, 150, 155, 162, 170, 174] },
+        { name: '실외 놀이·스포츠', series: [62, 52, 44, 39, 35, 26, 30, 29] },
+        { name: '기타 여가·교제', series: [50, 45, 42, 39, 36, 31, 32, 31] },
+        { name: '학교 학습', series: [255, 250, 240, 235, 225, 215, 222, 222] },
+        { name: 'TV·방송 시청', series: [125, 115, 105, 92, 75, 58, 46, 42] }
+      ],
+      phases: [
+        { phase: '1기 · 디지털 전환 시작 (2000~2006)', metric: '스마트기기·인터넷', start: 38, end: 78 },
+        { phase: '1기 · 디지털 전환 시작 (2000~2006)', metric: '실외 놀이·스포츠', start: 62, end: 44 },
+        { phase: '2기 · 스마트폰 대중화 (2010~2015)', metric: '스마트기기·인터넷', start: 95, end: 122 },
+        { phase: '2기 · 스마트폰 대중화 (2010~2015)', metric: 'TV·방송 시청', start: 92, end: 75 },
+        { phase: '3기 · AI·숏폼 상시 노출 (2020~2026)', metric: '스마트기기·인터넷', start: 158, end: 175 },
+        { phase: '3기 · AI·숏폼 상시 노출 (2020~2026)', metric: '방과 후 학습', start: 162, end: 174 }
+      ]
+    };
+
+    const PALETTE = [
+      '#EF4444', // 스마트기기 (Coral Red)
+      '#F59E0B', // 방과 후 학습 (Amber/Yellow)
+      '#10B981', // 실외 놀이 (Emerald)
+      '#3B82F6', // 기타 여가·교제 (Blue)
+      '#212121', // 학교 학습 (Charcoal)
+      '#8B5CF6', // TV·방송 시청 (Violet)
+      '#06B6D4',
+      '#EC4899'
+    ];
+
+    let state = {
+      data: structuredClone(DEFAULT_DATASET),
+      baseYearIdx: 0,
+      targetYearIdx: 7,
+      activeActivities: new Set(),
+      sortKey: 'target',
+      sortAsc: false,
+      charts: {}
+    };
+
+    // =========================================================================
+    // 2. Excel Parser (SheetJS)
+    // =========================================================================
+    function parseNum(val) {
+      if (typeof val === 'number' && !Number.isNaN(val)) return val;
+      if (typeof val === 'string') {
+        const cleaned = val.replace(/[,%배시간+\s]/g, '');
+        const num = parseFloat(cleaned);
+        if (!Number.isNaN(num)) {
+          if (val.includes('%') && Math.abs(num) > 10) return num; // keep percentage value if already scaled? handled per context
+          return num;
+        }
+      }
+      return null;
+    }
+
+    function parseWorkbook(wb, fileName) {
+      const sheets = wb.SheetNames.map(name => ({
+        name,
+        rows: XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null })
+      }));
+
+      // Locate Trend Sheet (with multiple year columns) and KPI Sheet
+      let trendSheet = sheets.find(s => s.name.includes('추이')) || sheets.find(s =>
+        s.rows.some(r => Array.isArray(r) && r.filter(c => typeof c === 'string' && /\d{4}/.test(c)).length >= 3)
+      );
+      let kpiSheet = sheets.find(s => s.name.includes('KPI')) || sheets[0];
+
+      let years = [];
+      let activities = [];
+      let phases = [];
+      let title = DEFAULT_DATASET.title;
+      let subtitle = DEFAULT_DATASET.subtitle;
+
+      if (kpiSheet && kpiSheet.rows.length > 0) {
+        if (kpiSheet.rows[0]?.[0]) title = String(kpiSheet.rows[0][0]);
+        if (kpiSheet.rows[1]?.[0]) subtitle = String(kpiSheet.rows[1][0]);
+      }
+
+      if (trendSheet) {
+        const rows = trendSheet.rows;
+        const headerIdx = rows.findIndex(r => Array.isArray(r) && r[0] && String(r[0]).includes('활동'));
+        if (headerIdx !== -1) {
+          const header = rows[headerIdx];
+          const yearCols = [];
+          header.forEach((cell, idx) => {
+            if (idx > 0 && cell != null && /\d{4}/.test(String(cell))) {
+              yearCols.push({ idx, label: String(cell).trim() });
+            }
+          });
+          years = yearCols.map(y => y.label);
+
+          for (let r = headerIdx + 1; r < rows.length; r++) {
+            const row = rows[r];
+            if (!row || !row[0]) continue;
+            const label = String(row[0]).trim();
+            if (label.includes('합계') || label.includes('총합')) break;
+            if (label.includes('시기별')) break;
+            const series = yearCols.map(yc => {
+              const n = parseNum(row[yc.idx]);
+              return n !== null ? n : 0;
+            });
+            activities.push({ name: label, series });
+          }
+
+          // Parse Period Structural Transition table if present
+          const phaseHeaderIdx = rows.findIndex(r => Array.isArray(r) && r[0] && String(r[0]).includes('시기별'));
+          if (phaseHeaderIdx !== -1) {
+            for (let r = phaseHeaderIdx + 1; r < rows.length; r++) {
+              const row = rows[r];
+              if (!row || !row[0] || !row[1]) continue;
+              const startVal = parseNum(row[2]);
+              const endVal = parseNum(row[3]);
+              if (startVal !== null && endVal !== null) {
+                phases.push({
+                  phase: String(row[0]).trim(),
+                  metric: String(row[1]).trim(),
+                  start: startVal,
+                  end: endVal
+                });
+              }
+            }
+          }
+        }
+      }
+
+      // Fallback: if only KPI sheet (2 years) was uploaded
+      if (activities.length === 0 && kpiSheet) {
+        const rows = kpiSheet.rows;
+        const headerIdx = rows.findIndex(r => Array.isArray(r) && r[0] && String(r[0]).includes('활동'));
+        if (headerIdx !== -1) {
+          const header = rows[headerIdx];
+          years = [
+            String(header[1] || '기준년').replace(/\(분\)/g, '').trim(),
+            String(header[2] || '비교년').replace(/\(분\)/g, '').trim()
+          ];
+          for (let r = headerIdx + 1; r < rows.length; r++) {
+            const row = rows[r];
+            if (!row || !row[0]) continue;
+            const label = String(row[0]).trim();
+            if (label.includes('합계') || label.includes('총합') || label.includes('핵심 구조')) break;
+            const v1 = parseNum(row[1]) ?? 0;
+            const v2 = parseNum(row[2]) ?? 0;
+            activities.push({ name: label, series: [v1, v2] });
+          }
+        }
+      }
+
+      if (activities.length === 0 || years.length < 2) {
+        throw new Error('엑셀 파일에서 "활동 영역" 및 연도별 데이터 구조를 찾을 수 없습니다.');
+      }
+
+      if (phases.length === 0) {
+        phases = DEFAULT_DATASET.phases;
+      }
+
+      return { fileName, title, subtitle, years, activities, phases };
+    }
+
+    // =========================================================================
+    // 3. Derived Metrics & Helpers
+    // =========================================================================
+    function getColor(idx) {
+      return PALETTE[idx % PALETTE.length];
+    }
+
+    function getFilteredActivities() {
+      return state.data.activities
+        .map((act, idx) => ({ ...act, color: getColor(idx), origIdx: idx }))
+        .filter(act => state.activeActivities.has(act.name));
+    }
+
+    function computeActivityStats() {
+      const bIdx = state.baseYearIdx;
+      const tIdx = state.targetYearIdx;
+      const filtered = getFilteredActivities();
+      const totalBase = filtered.reduce((s, a) => s + (a.series[bIdx] || 0), 0);
+      const totalTarget = filtered.reduce((s, a) => s + (a.series[tIdx] || 0), 0);
+
+      const rows = filtered.map(a => {
+        const base = a.series[bIdx] || 0;
+        const target = a.series[tIdx] || 0;
+        const diff = target - base;
+        const pct = base > 0 ? (diff / base) * 100 : 0;
+        const mult = base > 0 ? target / base : 0;
+        const share = totalTarget > 0 ? (target / totalTarget) * 100 : 0;
+        const baseShare = totalBase > 0 ? (base / totalBase) * 100 : 0;
+        return { ...a, base, target, diff, pct, mult, share, baseShare };
+      });
+
+      return { rows, totalBase, totalTarget };
+    }
+
+    function destroyChart(id) {
+      if (state.charts[id]) {
+        state.charts[id].destroy();
+        delete state.charts[id];
+      }
+    }
+
+    function fmtNum(n, dec = 0) {
+      return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtSign(n, dec = 0, suffix = '') {
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${fmtNum(n, dec)}${suffix}`;
+    }
+
+    // =========================================================================
+    // 4. Render Controls & Dashboard
+    // =========================================================================
+    function initControls() {
+      const baseSel = document.getElementById('baseYearSelect');
+      const targetSel = document.getElementById('targetYearSelect');
+      baseSel.innerHTML = '';
+      targetSel.innerHTML = '';
+
+      state.data.years.forEach((yr, idx) => {
+        baseSel.add(new Option(yr, idx));
+        targetSel.add(new Option(yr, idx));
+      });
+
+      state.baseYearIdx = 0;
+      state.targetYearIdx = state.data.years.length - 1;
+      baseSel.value = state.baseYearIdx;
+      targetSel.value = state.targetYearIdx;
+
+      state.activeActivities = new Set(state.data.activities.map(a => a.name));
+      renderFilterChips();
+    }
+
+    function renderFilterChips() {
+      const container = document.getElementById('activityChips');
+      container.innerHTML = '';
+      state.data.activities.forEach((act, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (state.activeActivities.has(act.name) ? ' active' : '');
+        btn.innerHTML = `<span class="chip-dot" style="background:${getColor(idx)}"></span>${act.name}`;
+        btn.addEventListener('click', () => {
+          if (state.activeActivities.has(act.name)) {
+            if (state.activeActivities.size <= 1) return; // keep at least 1
+            state.activeActivities.delete(act.name);
+          } else {
+            state.activeActivities.add(act.name);
+          }
+          renderFilterChips();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      document.getElementById('dashTitle').textContent = state.data.title;
+      document.getElementById('dashSubtitle').textContent = state.data.subtitle;
+      document.getElementById('fileStatus').textContent = `현재 데이터: ${state.data.fileName}`;
+
+      const baseYr = state.data.years[state.baseYearIdx];
+      const targetYr = state.data.years[state.targetYearIdx];
+      document.getElementById('kpiRangeNote').textContent = `${baseYr} 대비 ${targetYr} 변화 요약`;
+
+      const stats = computeActivityStats();
+      renderKPICards(stats, baseYr, targetYr);
+      renderStructuralSection(stats, baseYr, targetYr);
+      renderSlopegraph(stats, baseYr, targetYr);
+      renderLineTrend(stats);
+      renderStackedArea(stats);
+      renderStackedBar(stats);
+      renderGroupedBar(stats, baseYr, targetYr);
+      renderDeltaBar(stats);
+      renderGrowthRateBar(stats);
+      renderDualDonuts(stats, baseYr, targetYr);
+      renderRadar(stats, baseYr, targetYr);
+      renderBubble(stats);
+      renderPolar(stats, targetYr);
+      renderHeatmap(stats);
+      renderPhasesChart();
+      renderDetailTable(stats);
+    }
+
+    // -------------------------------------------------------------------------
+    // KPI Cards
+    // -------------------------------------------------------------------------
+    function renderKPICards(stats, baseYr, targetYr) {
+      const { rows, totalBase, totalTarget } = stats;
+      const totalDiff = totalTarget - totalBase;
+      const totalPct = totalBase > 0 ? (totalDiff / totalBase) * 100 : 0;
+
+      const findByKey = (kw) => rows.find(r => r.name.includes(kw));
+      const smart = findByKey('스마트') || rows[0];
+      const after = findByKey('방과') || rows[1] || rows[0];
+      const outdoor = findByKey('실외');
+      const social = findByKey('기타') || findByKey('교제');
+      const tv = findByKey('TV');
+
+      const indoorBase = (smart?.base || 0) + (after?.base || 0);
+      const indoorTarget = (smart?.target || 0) + (after?.target || 0);
+      const indoorPct = indoorBase > 0 ? ((indoorTarget - indoorBase) / indoorBase) * 100 : 0;
+      const indoorShare = totalTarget > 0 ? (indoorTarget / totalTarget) * 100 : 0;
+
+      const outBase = (outdoor?.base || 0) + (social?.base || 0);
+      const outTarget = (outdoor?.target || 0) + (social?.target || 0);
+      const outPct = outBase > 0 ? ((outTarget - outBase) / outBase) * 100 : 0;
+      const outShare = totalTarget > 0 ? (outTarget / totalTarget) * 100 : 0;
+
+      const cards = [
+        {
+          label: '주요 활동 총합',
+          val: `${fmtNum(totalTarget)}분`,
+          delta: `${fmtSign(totalDiff)}분 (${fmtSign(totalPct, 1, '%')})`,
+          cls: 'delta-up-good',
+          sub: `${baseYr} ${fmtNum(totalBase)}분 → ${targetYr}`,
+          highlight: true
+        },
+        {
+          label: smart ? smart.name : '핵심 증가 영역',
+          val: `${fmtNum(smart?.target || 0)}분`,
+          delta: `${fmtSign(smart?.pct || 0, 1, '%')} (${(smart?.mult || 0).toFixed(1)}배)`,
+          cls: (smart?.diff || 0) >= 0 ? 'delta-up-warn' : 'delta-down',
+          sub: `${baseYr} ${fmtNum(smart?.base || 0)}분 · 비중 ${(smart?.share || 0).toFixed(1)}%`
+        },
+        {
+          label: after ? after.name : '방과 후 학습',
+          val: `${fmtNum(after?.target || 0)}분`,
+          delta: `${fmtSign(after?.pct || 0, 1, '%')} (${fmtSign(after?.diff || 0)}분)`,
+          cls: (after?.diff || 0) >= 0 ? 'delta-up-good' : 'delta-down',
+          sub: `${baseYr} ${fmtNum(after?.base || 0)}분 · 비중 ${(after?.share || 0).toFixed(1)}%`
+        },
+        {
+          label: '실내·화면 중심 시간',
+          val: `${(indoorTarget / 60).toFixed(2)}시간`,
+          delta: `${fmtSign(indoorPct, 1, '%')} (${fmtNum(indoorTarget)}분)`,
+          cls: 'delta-up-warn',
+          sub: `${baseYr} ${(indoorBase / 60).toFixed(2)}시간 · 비중 ${indoorShare.toFixed(1)}%`
+        },
+        {
+          label: '실외·대면 교제 합계',
+          val: `${fmtNum(outTarget)}분`,
+          delta: `${fmtSign(outPct, 1, '%')} (${fmtSign(outTarget - outBase)}분)`,
+          cls: 'delta-down',
+          sub: `${baseYr} ${fmtNum(outBase)}분 · 비중 ${outShare.toFixed(1)}%`
+        },
+        {
+          label: tv ? tv.name : '최대 감소 영역',
+          val: `${fmtNum(tv?.target ?? rows[rows.length - 1].target)}분`,
+          delta: `${fmtSign(tv?.pct ?? rows[rows.length - 1].pct, 1, '%')}`,
+          cls: 'delta-down',
+          sub: `${baseYr} ${fmtNum(tv?.base ?? rows[rows.length - 1].base)}분 → 미디어 대체`
+        }
+      ];
+
+      const grid = document.getElementById('kpiCardsGrid');
+      grid.innerHTML = cards.map(c => `
+        <div class="kpi-card ${c.highlight ? 'highlight' : ''}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value">${c.val}</div>
+          <span class="kpi-delta ${c.cls}">${c.delta}</span>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // Structural Shift Gauges & 100-Cell Waffle Chart
+    // -------------------------------------------------------------------------
+    function renderStructuralSection(stats, baseYr, targetYr) {
+      const { rows, totalTarget } = stats;
+      const findByKey = (kw) => rows.find(r => r.name.includes(kw));
+      const smart = findByKey('스마트');
+      const after = findByKey('방과');
+      const outdoor = findByKey('실외');
+      const social = findByKey('기타') || findByKey('교제');
+
+      const indoorTarget = (smart?.target || 0) + (after?.target || 0);
+      const indoorBase = (smart?.base || 0) + (after?.base || 0);
+      const indoorShare = totalTarget > 0 ? (indoorTarget / totalTarget) * 100 : 0;
+
+      const outTarget = (outdoor?.target || 0) + (social?.target || 0);
+      const outBase = (outdoor?.base || 0) + (social?.base || 0);
+      const outShare = totalTarget > 0 ? (outTarget / totalTarget) * 100 : 0;
+
+      document.getElementById('structuralGauges').innerHTML = `
+        <div class="struct-box">
+          <div class="struct-box-title">실내 학습 + 스마트기기 (화면 중심)</div>
+          <div class="struct-nums">
+            <span class="struct-big">${fmtNum(indoorTarget)}분</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#B91C1C;">${indoorShare.toFixed(1)}% (${(indoorTarget / 60).toFixed(2)}h)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(100, indoorShare)}%; background:#EF4444;"></div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">${baseYr} ${fmtNum(indoorBase)}분 → ${targetYr} ${fmtNum(indoorTarget)}분</div>
+        </div>
+        <div class="struct-box">
+          <div class="struct-box-title">실외 놀이 + 대면 교제 (신체·사회)</div>
+          <div class="struct-nums">
+            <span class="struct-big">${fmtNum(outTarget)}분</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#0369A1;">${outShare.toFixed(1)}% (${(outTarget / 60).toFixed(2)}h)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(100, outShare)}%; background:#10B981;"></div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">${baseYr} ${fmtNum(outBase)}분 → ${targetYr} ${fmtNum(outTarget)}분</div>
+        </div>
+      `;
+
+      // Waffle Chart (100 cells)
+      const sorted = [...rows].sort((a, b) => b.target - a.target);
+      const cells = [];
+      sorted.forEach(r => {
+        const count = Math.round(r.share);
+        for (let i = 0; i < count && cells.length < 100; i++) {
+          cells.push({ color: r.color, name: r.name });
+        }
+      });
+      while (cells.length < 100 && sorted.length > 0) {
+        cells.push({ color: sorted[sorted.length - 1].color, name: sorted[sorted.length - 1].name });
+      }
+
+      document.getElementById('waffleGrid').innerHTML = cells
+        .map((c, i) => `<div class="waffle-cell" style="background:${c.color}" title="${i + 1}% · ${c.name}"></div>`)
+        .join('');
+
+      document.getElementById('waffleLegend').innerHTML = sorted.map(r => `
+        <div class="waffle-legend-item">
+          <span class="waffle-dot" style="background:${r.color}"></span>
+          <span><strong>${r.name}</strong> · ${r.share.toFixed(1)}% (${fmtNum(r.target)}분)</span>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // SVG Slopegraph
+    // -------------------------------------------------------------------------
+    function renderSlopegraph(stats, baseYr, targetYr) {
+      const svg = document.getElementById('slopeSvg');
+      const { rows } = stats;
+      const maxVal = Math.max(...rows.map(r => Math.max(r.base, r.target)), 1);
+      const topPad = 36;
+      const botPad = 24;
+      const h = 280 - topPad - botPad;
+      const x1 = 140;
+      const x2 = 340;
+
+      const yFor = (v) => topPad + h - (v / maxVal) * h;
+
+      let html = `
+        <line x1="${x1}" y1="${topPad - 10}" x2="${x1}" y2="${280 - botPad + 8}" stroke="#CBD5E1" stroke-width="2" />
+        <line x1="${x2}" y1="${topPad - 10}" x2="${x2}" y2="${280 - botPad + 8}" stroke="#CBD5E1" stroke-width="2" />
+        <text x="${x1}" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#212121">${baseYr}</text>
+        <text x="${x2}" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#212121">${targetYr}</text>
+      `;
+
+      // De-overlap label positions slightly if too close
+      const leftPts = rows.map(r => ({ ...r, y: yFor(r.base) })).sort((a, b) => a.y - b.y);
+      const rightPts = rows.map(r => ({ ...r, y: yFor(r.target) })).sort((a, b) => a.y - b.y);
+
+      const spaceOut = (pts) => {
+        for (let i = 1; i < pts.length; i++) {
+          if (pts[i].y - pts[i - 1].y < 16) pts[i].y = pts[i - 1].y + 16;
+        }
+      };
+      spaceOut(leftPts);
+      spaceOut(rightPts);
+
+      const rightMap = new Map(rightPts.map(p => [p.name, p.y]));
+
+      leftPts.forEach(p => {
+        const y1 = p.y;
+        const y2 = rightMap.get(p.name);
+        const shortName = p.name.split('(')[0].trim();
+        html += `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${p.color}" stroke-width="3" stroke-opacity="0.85" />
+          <circle cx="${x1}" cy="${y1}" r="5" fill="${p.color}" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle cx="${x2}" cy="${y2}" r="5" fill="${p.color}" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="${x1 - 10}" y="${y1 + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#1A1A1A">${shortName} ${p.base}</text>
+          <text x="${x2 + 10}" y="${y2 + 4}" text-anchor="start" font-size="11" font-weight="700" fill="${p.color}">${p.target} ${shortName}</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // -------------------------------------------------------------------------
+    // Chart.js Visualizations
+    // -------------------------------------------------------------------------
+    function renderLineTrend(stats) {
+      destroyChart('line');
+      const ctx = document.getElementById('chartLineTrend');
+      state.charts.line = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: state.data.years,
+          datasets: stats.rows.map(r => ({
+            label: r.name,
+            data: r.series,
+            borderColor: r.color,
+            backgroundColor: r.color + '22',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointHoverRadius: 7,
+            tension: 0.28
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { weight: '600' } } }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: '일평균 시간 (분)' } }
+          }
+        }
+      });
+    }
+
+    function renderStackedArea(stats) {
+      destroyChart('area');
+      const ctx = document.getElementById('chartStackedArea');
+      const yearTotals = state.data.years.map((_, yIdx) =>
+        stats.rows.reduce((sum, r) => sum + (r.series[yIdx] || 0), 0)
+      );
+
+      state.charts.area = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: state.data.years,
+          datasets: stats.rows.map(r => ({
+            label: r.name,
+            data: r.series.map((v, yIdx) => yearTotals[yIdx] > 0 ? +((v / yearTotals[yIdx]) * 100).toFixed(1) : 0),
+            borderColor: r.color,
+            backgroundColor: r.color + 'CC',
+            fill: true,
+            borderWidth: 1.5,
+            pointRadius: 2,
+            tension: 0.25
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { weight: '600' } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.y}%` } }
+          },
+          scales: {
+            y: { stacked: true, min: 0, max: 100, title: { display: true, text: '구성 비중 (%)' } }
+          }
+        }
+      });
+    }
+
+    function renderStackedBar(stats) {
+      destroyChart('stackedBar');
+      const ctx = document.getElementById('chartStackedBar');
+      state.charts.stackedBar = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: state.data.years,
+          datasets: stats.rows.map(r => ({
+            label: r.name,
+            data: r.series,
+            backgroundColor: r.color,
+            borderRadius: 3
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { weight: '600' } } }
+          },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, title: { display: true, text: '총 활동 시간 (분)' } }
+          }
+        }
+      });
+    }
+
+    function renderGroupedBar(stats, baseYr, targetYr) {
+      destroyChart('grouped');
+      const ctx = document.getElementById('chartGroupedBar');
+      state.charts.grouped = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: stats.rows.map(r => r.name.split('(')[0].trim()),
+          datasets: [
+            {
+              label: baseYr,
+              data: stats.rows.map(r => r.base),
+              backgroundColor: '#212121',
+              borderRadius: 5
+            },
+            {
+              label: targetYr,
+              data: stats.rows.map(r => r.target),
+              backgroundColor: '#FFC107',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function renderDeltaBar(stats) {
+      destroyChart('delta');
+      const ctx = document.getElementById('chartDeltaBar');
+      const sorted = [...stats.rows].sort((a, b) => b.diff - a.diff);
+      state.charts.delta = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: sorted.map(r => r.name.split('(')[0].trim()),
+          datasets: [{
+            label: '증감 (분)',
+            data: sorted.map(r => r.diff),
+            backgroundColor: sorted.map(r => r.diff >= 0 ? '#EF4444' : '#3B82F6'),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { title: { display: true, text: '증감 (분)' } }
+          }
+        }
+      });
+    }
+
+    function renderGrowthRateBar(stats) {
+      destroyChart('growth');
+      const ctx = document.getElementById('chartGrowthRate');
+      const sorted = [...stats.rows].sort((a, b) => b.pct - a.pct);
+      state.charts.growth = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: sorted.map(r => r.name.split('(')[0].trim()),
+          datasets: [{
+            label: '증감률 (%)',
+            data: sorted.map(r => +r.pct.toFixed(1)),
+            backgroundColor: sorted.map(r => r.pct >= 0 ? '#F59E0B' : '#64748B'),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => `${c.parsed.x > 0 ? '+' : ''}${c.parsed.x}%` } }
+          },
+          scales: { x: { title: { display: true, text: '증감률 (%)' } } }
+        }
+      });
+    }
+
+    function renderDualDonuts(stats, baseYr, targetYr) {
+      destroyChart('donutBase');
+      destroyChart('donutTarget');
+
+      const makeDonut = (elId, values, titleText) => new Chart(document.getElementById(elId), {
+        type: 'doughnut',
+        data: {
+          labels: stats.rows.map(r => r.name.split('(')[0].trim()),
+          datasets: [{
+            data: values,
+            backgroundColor: stats.rows.map(r => r.color),
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '56%',
+          plugins: {
+            title: { display: true, text: titleText, font: { size: 13, weight: '800' } },
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+          }
+        }
+      });
+
+      state.charts.donutBase = makeDonut('chartDonutBase', stats.rows.map(r => r.base), `${baseYr} 비중`);
+      state.charts.donutTarget = makeDonut('chartDonutTarget', stats.rows.map(r => r.target), `${targetYr} 비중`);
+    }
+
+    function renderRadar(stats, baseYr, targetYr) {
+      destroyChart('radar');
+      const ctx = document.getElementById('chartRadar');
+      state.charts.radar = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: stats.rows.map(r => r.name.split('(')[0].trim()),
+          datasets: [
+            {
+              label: baseYr,
+              data: stats.rows.map(r => r.base),
+              borderColor: '#212121',
+              backgroundColor: 'rgba(33, 33, 33, 0.14)',
+              borderWidth: 2
+            },
+            {
+              label: targetYr,
+              data: stats.rows.map(r => r.target),
+              borderColor: '#FFC107',
+              backgroundColor: 'rgba(255, 193, 7, 0.28)',
+              borderWidth: 2.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { r: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function renderBubble(stats) {
+      destroyChart('bubble');
+      const ctx = document.getElementById('chartBubble');
+      state.charts.bubble = new Chart(ctx, {
+        type: 'bubble',
+        data: {
+          datasets: stats.rows.map(r => ({
+            label: r.name.split('(')[0].trim(),
+            data: [{
+              x: +r.share.toFixed(1),
+              y: +r.pct.toFixed(1),
+              r: Math.max(8, Math.sqrt(r.target) * 1.65)
+            }],
+            backgroundColor: r.color + 'BB',
+            borderColor: r.color,
+            borderWidth: 2
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10 } },
+            tooltip: {
+              callbacks: {
+                label: (c) => `${c.dataset.label}: 비중 ${c.raw.x}%, 증감률 ${c.raw.y > 0 ? '+' : ''}${c.raw.y}%`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '종료 연도 비중 (%)' } },
+            y: { title: { display: true, text: '증감률 (%)' } }
+          }
+        }
+      });
+    }
+
+    function renderPolar(stats, targetYr) {
+      destroyChart('polar');
+      const ctx = document.getElementById('chartPolar');
+      state.charts.polar = new Chart(ctx, {
+        type: 'polarArea',
+        data: {
+          labels: stats.rows.map(r => r.name.split('(')[0].trim()),
+          datasets: [{
+            data: stats.rows.map(r => r.target),
+            backgroundColor: stats.rows.map(r => r.color + 'CC'),
+            borderColor: '#FFFFFF',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: { display: true, text: `${targetYr} 활동별 시간 (분)`, font: { size: 12, weight: '700' } },
+            legend: { position: 'bottom', labels: { boxWidth: 10 } }
+          }
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Heatmap Matrix
+    // -------------------------------------------------------------------------
+    function renderHeatmap(stats) {
+      const container = document.getElementById('heatmapContainer');
+      const allVals = stats.rows.flatMap(r => r.series);
+      const minV = Math.min(...allVals);
+      const maxV = Math.max(...allVals, minV + 1);
+
+      const cellStyle = (val) => {
+        const ratio = (val - minV) / (maxV - minV);
+        const bg = `rgba(255, 193, 7, ${(0.12 + ratio * 0.85).toFixed(2)})`;
+        const fg = ratio > 0.65 ? '#1A1A1A' : '#334155';
+        return `background:${bg}; color:${fg};`;
+      };
+
+      let html = `<table class="heatmap-table"><thead><tr><th class="row-head">활동 영역</th>`;
+      state.data.years.forEach(y => { html += `<th>${y}</th>`; });
+      html += `</tr></thead><tbody>`;
+
+      stats.rows.forEach(r => {
+        html += `<tr><th class="row-head">${r.name}</th>`;
+        r.series.forEach((v, idx) => {
+          html += `<td class="heatmap-cell" style="${cellStyle(v)}" title="${r.name} (${state.data.years[idx]}): ${v}분">${v}</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase Transition Chart
+    // -------------------------------------------------------------------------
+    function renderPhasesChart() {
+      destroyChart('phases');
+      const ctx = document.getElementById('chartPhases');
+      const phases = state.data.phases || [];
+      state.charts.phases = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: phases.map(p => `${p.phase.split('·')[0].trim()} (${p.metric})`),
+          datasets: [
+            {
+              label: '시작치 (분)',
+              data: phases.map(p => p.start),
+              backgroundColor: '#212121',
+              borderRadius: 4
+            },
+            {
+              label: '종료치 (분)',
+              data: phases.map(p => p.end),
+              backgroundColor: '#FFC107',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top' },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const p = phases[items[0].dataIndex];
+                  const d = p.end - p.start;
+                  const pct = p.start > 0 ? (d / p.start) * 100 : 0;
+                  return `구간 증감: ${d > 0 ? '+' : ''}${d}분 (${pct > 0 ? '+' : ''}${pct.toFixed(1)}%)`;
+                }
+              }
+            }
+          },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Sortable Detail Table with Inline Sparklines
+    // -------------------------------------------------------------------------
+    function makeSparklineSvg(series, color) {
+      if (!series || series.length < 2) return '';
+      const w = 110, h = 26, pad = 3;
+      const min = Math.min(...series);
+      const max = Math.max(...series, min + 1);
+      const pts = series.map((v, i) => {
+        const x = pad + (i / (series.length - 1)) * (w - pad * 2);
+        const y = pad + (h - pad * 2) - ((v - min) / (max - min)) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:inline-block; vertical-align:middle;">
+        <polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      </svg>`;
+    }
+
+    function renderDetailTable(stats) {
+      const sorted = [...stats.rows].sort((a, b) => {
+        const k = state.sortKey;
+        const va = a[k];
+        const vb = b[k];
+        if (typeof va === 'string') return state.sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return state.sortAsc ? va - vb : vb - va;
+      });
+
+      const tbody = document.getElementById('detailTableBody');
+      let html = sorted.map(r => `
+        <tr>
+          <td><span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${r.color}; margin-right:8px;"></span>${r.name}</td>
+          <td>${fmtNum(r.base)}</td>
+          <td><strong>${fmtNum(r.target)}</strong></td>
+          <td style="color:${r.diff >= 0 ? '#B91C1C' : '#0369A1'}; font-weight:700;">${fmtSign(r.diff)}</td>
+          <td style="color:${r.pct >= 0 ? '#B45309' : '#0369A1'}; font-weight:700;">${fmtSign(r.pct, 1, '%')}</td>
+          <td>${r.mult.toFixed(1)}배</td>
+          <td>${r.share.toFixed(2)}%</td>
+          <td>${makeSparklineSvg(r.series, r.color)}</td>
+        </tr>
+      `).join('');
+
+      const tDiff = stats.totalTarget - stats.totalBase;
+      const tPct = stats.totalBase > 0 ? (tDiff / stats.totalBase) * 100 : 0;
+      const tMult = stats.totalBase > 0 ? stats.totalTarget / stats.totalBase : 0;
+
+      html += `
+        <tr class="total-row">
+          <td>주요 활동 합계</td>
+          <td>${fmtNum(stats.totalBase)}</td>
+          <td>${fmtNum(stats.totalTarget)}</td>
+          <td>${fmtSign(tDiff)}</td>
+          <td>${fmtSign(tPct, 1, '%')}</td>
+          <td>${tMult.toFixed(1)}배</td>
+          <td>100.00%</td>
+          <td>-</td>
+        </tr>
+      `;
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. Event Listeners
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initControls();
+      renderAll();
+
+      document.getElementById('baseYearSelect').addEventListener('change', (e) => {
+        state.baseYearIdx = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('targetYearSelect').addEventListener('change', (e) => {
+        state.targetYearIdx = Number(e.target.value);
+        renderAll();
+      });
+
+      // File upload & Drag/Drop
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('excelInput');
+
+      const handleFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const parsed = parseWorkbook(wb, file.name);
+            state.data = parsed;
+            initControls();
+            renderAll();
+          } catch (err) {
+            alert('엑셀 파싱 오류: ' + err.message);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      };
+
+      dropZone.addEventListener('click', (e) => {
+        if (e.target.id === 'resetSampleBtn') return;
+        fileInput.click();
+      });
+      document.getElementById('triggerUploadBtn').addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('resetSampleBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.data = structuredClone(DEFAULT_DATASET);
+        fileInput.value = '';
+        initControls();
+        renderAll();
+      });
+
+      // Table sorting
+      document.querySelectorAll('#detailTable thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) state.sortAsc = !state.sortAsc;
+          else { state.sortKey = key; state.sortAsc = false; }
+          renderDetailTable(computeActivityStats());
+        });
+      });
+
+      // CSV export
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const stats = computeActivityStats();
+        const baseYr = state.data.years[state.baseYearIdx];
+        const targetYr = state.data.years[state.targetYearIdx];
+        const lines = [
+          ['활동 영역', baseYr, targetYr, '증감(분)', '증감률(%)', '배수', '비중(%)'].join(',')
+        ];
+        stats.rows.forEach(r => {
+          lines.push([`"${r.name}"`, r.base, r.target, r.diff, r.pct.toFixed(1), r.mult.toFixed(2), r.share.toFixed(2)].join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `생활시간_KPI_요약_${baseYr}_${targetYr}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Schema Modal
+      const modal = document.getElementById('schemaModal');
+      document.getElementById('schemaBtn').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>
