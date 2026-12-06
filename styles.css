@@ -324,18 +324,25 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 28px;
   list-style: none;
   flex-wrap: nowrap;
 }
 
+.nav-links > li {
+  position: relative;
+}
+
 .nav-links a {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--text-muted);
-  padding: 6px 0;
+  padding: 8px 0;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -343,6 +350,69 @@ a {
 .nav-links a.active {
   color: var(--text-main);
   border-bottom-color: var(--color-yellow);
+}
+
+.caret {
+  font-size: 0.72rem;
+  color: var(--text-light-muted);
+  transition: transform 0.15s ease;
+}
+
+.has-submenu:hover .caret,
+.has-submenu:focus-within .caret {
+  transform: rotate(180deg);
+  color: var(--text-main);
+}
+
+.sub-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 172px;
+  background-color: var(--bg-canvas);
+  border: 1px solid #EAECEF;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 6px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 120;
+}
+
+.has-submenu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+
+.has-submenu:hover .sub-menu,
+.has-submenu:focus-within .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 8px;
+  border-bottom: none;
+}
+
+.sub-menu li a:hover,
+.sub-menu li a.active {
+  background-color: #FFF8E1;
+  color: var(--color-charcoal);
+  border-bottom: none;
 }
 
 .mobile-menu-btn {
@@ -1030,6 +1100,21 @@ a {
 
   .nav-links.open {
     display: flex;
+  }
+
+  .sub-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding: 4px 0 4px 14px;
+    margin-top: 2px;
+  }
+
+  .has-submenu::after {
+    display: none;
   }
 
   .mobile-menu-btn {
