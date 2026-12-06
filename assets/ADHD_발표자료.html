@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드 - 발표자료</title>
+<style>
+  :root {
+    --navy: #0f3d5e;
+    --blue: #1d4ed8;
+    --sky: #1e7cb8;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --red: #dc2626;
+    --purple: #6d28d9;
+    --bg: #0f172a;
+    --slide-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'NanumSquare', 'NanumBarunGothic', 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  /* Top Progress Bar */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(255,255,255,0.12);
+    z-index: 100;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    width: 10%;
+    transition: width 0.3s ease;
+  }
+
+  /* Stage & Slide Container (16:9 scaled) */
+  .stage {
+    width: 100vw;
+    height: calc(100vh - 54px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px 8px;
+  }
+  .deck {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--slide-bg);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 38px 48px 30px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    animation: fadeIn 0.25s ease;
+  }
+  .slide.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Title Slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0b2d47 0%, #0f3d5e 45%, #175b8c 100%);
+    color: #ffffff;
+    padding: 56px 64px;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #bae6fd;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .cover-sub {
+    font-size: 20px;
+    color: #dbeafe;
+    line-height: 1.5;
+    max-width: 920px;
+  }
+  .cover-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 20px 22px;
+    backdrop-filter: blur(6px);
+  }
+  .cover-card .num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7dd3fc;
+    margin-bottom: 6px;
+  }
+  .cover-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .cover-card p {
+    font-size: 14px;
+    color: #e0f2fe;
+    line-height: 1.45;
+  }
+
+  /* Slide Header */
+  .s-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .s-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+  .s-head h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+  .s-source {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .s-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .s-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 6px solid var(--sky);
+    border-radius: 12px;
+    padding: 24px 20px;
+  }
+  .kpi-card.red { border-top-color: var(--red); background: #fef2f2; border-color: #fecaca; }
+  .kpi-card.amber { border-top-color: var(--amber); background: #fffbeb; border-color: #fde68a; }
+  .kpi-card.teal { border-top-color: var(--teal); background: #f0fdfa; border-color: #99f6e4; }
+  .kpi-card.slate { border-top-color: #475569; background: #f8fafc; border-color: #cbd5e1; }
+  .kpi-label { font-size: 15px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+  .kpi-val { font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .kpi-sub { font-size: 15px; font-weight: 800; }
+  .kpi-card.red .kpi-sub { color: #b91c1c; }
+  .kpi-card.amber .kpi-sub { color: #b45309; }
+  .kpi-card.teal .kpi-sub { color: #0f766e; }
+  .kpi-card.slate .kpi-sub { color: #334155; }
+
+  /* Boxes & Callouts */
+  .box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+  .callout {
+    background: #eff6ff;
+    border-left: 6px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 22px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .callout.warn { background: #fffbeb; border-left-color: var(--amber); }
+  .callout.green { background: #f0fdf4; border-left-color: #15803d; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout strong { color: #0f172a; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  /* Era cards */
+  .era-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .era-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .era-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12.5px;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .era-card p { font-size: 14.5px; line-height: 1.55; color: #334155; }
+
+  /* Solution Cards */
+  .sol-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .sol-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sol-body h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .sol-body p { font-size: 14.5px; color: #334155; line-height: 1.5; }
+  .pill {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 800;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Controls Bar */
+  .controls {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #e2e8f0;
+    font-size: 13.5px;
+  }
+  .btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.24); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .counter { font-weight: 800; min-width: 72px; text-align: center; color: #93c5fd; }
+
+  /* Overview Modal */
+  .overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    padding: 28px 40px;
+    overflow-y: auto;
+  }
+  .overview.open { display: flex; }
+  .overview-head {
+    display: flex; justify-content: space-between; align-items: center;
+    color: #fff; margin-bottom: 20px;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ov-item {
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    color: #f8fafc;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .ov-item:hover, .ov-item.current { border-color: #38bdf8; transform: translateY(-2px); }
+  .ov-num { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 4px; }
+  .ov-title { font-size: 15px; font-weight: 800; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover active" data-title="표지 · 발표 개요">
+      <div>
+        <div class="cover-tag">학부모 교육 특강 · 아동 생활시간 및 ADHD 지원 통합 발표자료</div>
+        <h1>디지털 시대 아동 생활시간 변화와<br>ADHD 지원·양육 가이드</h1>
+        <p class="cover-sub">2000~2026년 전국 초등학령기 아동의 생활시간 구조 변화 데이터부터 국가 정책·디지털 치료제(DTx) 제도화 흐름, 가정·학교·전문기관 3단계 실천 방안까지 한눈에 살펴봅니다.</p>
+      </div>
+      <div class="cover-cards">
+        <div class="cover-card">
+          <div class="num">PART 01</div>
+          <h3>아동 생활시간 변화 (2000~2026)</h3>
+          <p>디지털 매체 이용 4.6배 급증과 실외 신체 활동 반감 등 26년간의 평일 생활 구조 변화</p>
+        </div>
+        <div class="cover-card">
+          <div class="num">PART 02</div>
+          <h3>ADHD 지원 정책과 DTx 제도화</h3>
+          <p>교육청 시범 실증, 2025년 혁신의료기술 등재, 2026년 처방 개시 및 전국 실태조사 흐름</p>
+        </div>
+        <div class="cover-card">
+          <div class="num">PART 03</div>
+          <h3>가정·학교·전문기관 3단계 해결책</h3>
+          <p>부모의 관점 전환, 가정 내 4대 양육 루틴, DTx 올바른 활용법 및 상황별 연계 로드맵</p>
+        </div>
+      </div>
+      <div class="s-foot" style="border-top-color: rgba(255,255,255,0.2); color: #bae6fd;">
+        <span>키보드 ← / → 또는 Space 키로 이동 · [G] 전체 슬라이드 보기 · [F] 전체화면</span>
+        <span>Slide 1 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: KPI SUMMARY -->
+    <section class="slide" data-title="핵심 지표 · 26년간의 변화">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 1 · 핵심 지표</span>
+          <h2>2000~2026년 초등학령기(만 6~12세) 일평균 활동 시간 변화</h2>
+        </div>
+        <span class="s-source">평일 기준 · 통계청 「생활시간조사」 및 「아동종합실태조사」</span>
+      </div>
+      <div class="s-body">
+        <div class="kpi-grid">
+          <div class="kpi-card red">
+            <div class="kpi-label">컴퓨터·인터넷·스마트기기</div>
+            <div class="kpi-val">38분 → 175분</div>
+            <div class="kpi-sub">▲ 4.6배 급증 (+360.5%)</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">방과 후 학습 (학원·숙제)</div>
+            <div class="kpi-val">110분 → 174분</div>
+            <div class="kpi-sub">▲ 64분 증가 (역대 최고)</div>
+          </div>
+          <div class="kpi-card teal">
+            <div class="kpi-label">실외 놀이·스포츠</div>
+            <div class="kpi-val">62분 → 29분</div>
+            <div class="kpi-sub">▼ 53.2% 감소 (절반 이하)</div>
+          </div>
+          <div class="kpi-card slate">
+            <div class="kpi-label">기타 여가·대면 교제</div>
+            <div class="kpi-val">50분 → 31분</div>
+            <div class="kpi-sub">▼ 38.0% 감소 (축소 고착)</div>
+          </div>
+        </div>
+        <div class="callout red">
+          <strong>핵심 메시지:</strong> 2026년 초등학생은 평일 하루 평균 <strong>방과 후 학습(174분) + 디지털 매체(175분) = 총 349분(약 5시간 49분)</strong>을 실내·화면 중심 활동에 사용하는 반면, <strong>실외 신체 활동(29분)과 대면 교제(31분)</strong>는 2000년 대비 절반 이하로 줄어든 상태가 고착화되고 있습니다.
+        </div>
+        <div class="callout">
+          <strong>양육 시사점:</strong> 아이의 주의집중 어려움이나 충동성은 개인의 의지 문제만이 아니라, <strong>신체 활동 감소와 디지털 자극 과잉이라는 생활환경 구조 변화</strong>와 맞물려 이해해야 합니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 2 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LINE CHART -->
+    <section class="slide" data-title="활동별 시간 추이 그래프">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 1 · 시계열 추이</span>
+          <h2>2000~2026년 주요 활동별 일평균 시간 추이 (단위: 분)</h2>
+        </div>
+        <span class="s-source">2000 · 2003 · 2006 · 2010 · 2015 · 2020 · 2024 · 2026년</span>
+      </div>
+      <div class="s-body">
+        <div class="box" style="padding: 14px 20px;">
+          <svg viewBox="0 0 920 355" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Scale: y = 300 - (val / 270) * 260 -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="65" y1="300" x2="875" y2="300" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="65" y1="251.9" x2="875" y2="251.9" stroke-dasharray="4,4"/>
+              <line x1="65" y1="203.7" x2="875" y2="203.7" stroke-dasharray="4,4"/>
+              <line x1="65" y1="155.6" x2="875" y2="155.6" stroke-dasharray="4,4"/>
+              <line x1="65" y1="107.4" x2="875" y2="107.4" stroke-dasharray="4,4"/>
+              <line x1="65" y1="59.3" x2="875" y2="59.3" stroke-dasharray="4,4"/>
+            </g>
+            <g font-size="12" fill="#64748b" text-anchor="end">
+              <text x="56" y="304">0분</text>
+              <text x="56" y="256">50분</text>
+              <text x="56" y="208">100분</text>
+              <text x="56" y="160">150분</text>
+              <text x="56" y="111">200분</text>
+              <text x="56" y="63">250분</text>
+            </g>
+            <!-- X: 95, 200, 305, 410, 515, 620, 725, 830 -->
+            <g font-size="13" font-weight="700" fill="#334155" text-anchor="middle">
+              <text x="95" y="324">2000년</text>
+              <text x="200" y="324">2003년</text>
+              <text x="305" y="324">2006년</text>
+              <text x="410" y="324">2010년</text>
+              <text x="515" y="324">2015년</text>
+              <text x="620" y="324">2020년</text>
+              <text x="725" y="324">2024년</text>
+              <text x="830" y="324">2026년</text>
+            </g>
+
+            <!-- 학교 학습 (255,250,240,235,225,215,222,222) -->
+            <polyline fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6,4"
+              points="95,54.4 200,59.3 305,68.9 410,73.7 515,83.3 620,93.0 725,86.2 830,86.2"/>
+            <!-- 방과 후 학습 (110,128,145,150,155,162,170,174) -->
+            <polyline fill="none" stroke="#d97706" stroke-width="3.2"
+              points="95,194.1 200,176.7 305,160.4 410,155.6 515,150.7 620,144.0 725,136.3 830,132.4"/>
+            <!-- 스마트기기 (38,62,78,95,122,158,168,175) -->
+            <polyline fill="none" stroke="#dc2626" stroke-width="4.5"
+              points="95,263.4 200,240.3 305,224.9 410,208.5 515,182.5 620,147.9 725,138.2 830,131.5"/>
+            <!-- TV 시청 (125,115,105,92,75,58,46,42) -->
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.8"
+              points="95,179.6 200,189.3 305,198.9 410,211.4 515,227.8 620,244.1 725,255.7 830,259.6"/>
+            <!-- 실외 놀이 (62,52,44,39,35,26,30,29) -->
+            <polyline fill="none" stroke="#0d9488" stroke-width="3.2"
+              points="95,240.3 200,249.9 305,257.6 410,262.4 515,266.3 620,275.0 725,271.1 830,272.1"/>
+            <!-- 기타 여가 (50,45,42,39,36,31,32,31) -->
+            <polyline fill="none" stroke="#8b5cf6" stroke-width="2.2"
+              points="95,251.9 200,256.7 305,259.6 410,262.4 515,265.3 620,270.1 725,269.2 830,270.1"/>
+
+            <g fill="#dc2626">
+              <circle cx="95" cy="263.4" r="5"/><circle cx="200" cy="240.3" r="5"/>
+              <circle cx="305" cy="224.9" r="5"/><circle cx="410" cy="208.5" r="5"/>
+              <circle cx="515" cy="182.5" r="5"/><circle cx="620" cy="147.9" r="5"/>
+              <circle cx="725" cy="138.2" r="5"/><circle cx="830" cy="131.5" r="6"/>
+            </g>
+            <g font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="middle">
+              <text x="95" y="284">38분</text>
+              <text x="200" y="230">62</text>
+              <text x="305" y="214">78</text>
+              <text x="410" y="197">95</text>
+              <text x="515" y="171">122</text>
+              <text x="620" y="136">158</text>
+              <text x="725" y="126">168</text>
+              <text x="855" y="124">175분</text>
+            </g>
+            <g font-size="12" font-weight="700" fill="#d97706" text-anchor="start">
+              <text x="840" y="144">174분</text>
+            </g>
+            <g font-size="12" font-weight="700" fill="#64748b" text-anchor="start">
+              <text x="840" y="90">222분</text>
+            </g>
+            <g font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">
+              <text x="840" y="262">42분</text>
+            </g>
+            <g font-size="12" font-weight="700" fill="#0d9488" text-anchor="start">
+              <text x="840" y="284">29분</text>
+            </g>
+
+            <!-- Legend -->
+            <g font-size="12.5" font-weight="700">
+              <line x1="80" y1="346" x2="105" y2="346" stroke="#dc2626" stroke-width="4"/>
+              <text x="112" y="350" fill="#dc2626">스마트기기·인터넷</text>
+              <line x1="240" y1="346" x2="265" y2="346" stroke="#d97706" stroke-width="3"/>
+              <text x="272" y="350" fill="#b45309">방과 후 학습</text>
+              <line x1="375" y1="346" x2="400" y2="346" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <text x="407" y="350" fill="#475569">학교 학습</text>
+              <line x1="495" y1="346" x2="520" y2="346" stroke="#2563eb" stroke-width="3"/>
+              <text x="527" y="350" fill="#1d4ed8">TV 시청</text>
+              <line x1="600" y1="346" x2="625" y2="346" stroke="#0d9488" stroke-width="3"/>
+              <text x="632" y="350" fill="#0f766e">실외 놀이·스포츠</text>
+              <line x1="755" y1="346" x2="780" y2="346" stroke="#8b5cf6" stroke-width="2.5"/>
+              <text x="787" y="350" fill="#6d28d9">기타 여가·교제</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 3 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: STRUCTURE COMPARISON & 3 ERAS -->
+    <section class="slide" data-title="활동 구조 비교 및 3기 변화">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 1 · 구조적 전환</span>
+          <h2>2000년 vs 2026년 활동 구조 비교 및 3기별 특징</h2>
+        </div>
+        <span class="s-source">TV 중심에서 스마트폰·숏폼·AI 상시 노출 환경으로 전환</span>
+      </div>
+      <div class="s-body">
+        <div class="box">
+          <svg viewBox="0 0 920 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="39" font-size="15" font-weight="800" fill="#1e293b">2000년</text>
+            <g transform="translate(80, 14)">
+              <rect x="0" y="0" width="318" height="36" fill="#94a3b8"/>
+              <text x="159" y="23" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">학교 학습 255분</text>
+              <rect x="318" y="0" width="137" height="36" fill="#f59e0b"/>
+              <text x="386" y="23" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">방과후 110분</text>
+              <rect x="455" y="0" width="156" height="36" fill="#3b82f6"/>
+              <text x="533" y="23" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">TV 125분</text>
+              <rect x="611" y="0" width="47" height="36" fill="#dc2626"/>
+              <text x="634" y="23" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">38</text>
+              <rect x="658" y="0" width="77" height="36" fill="#0d9488"/>
+              <text x="696" y="23" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">실외 62</text>
+              <rect x="735" y="0" width="62" height="36" fill="#8b5cf6"/>
+              <text x="766" y="23" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">교제 50</text>
+            </g>
+
+            <text x="10" y="96" font-size="15" font-weight="800" fill="#0f3d5e">2026년</text>
+            <g transform="translate(80, 71)">
+              <rect x="0" y="0" width="277" height="36" fill="#64748b"/>
+              <text x="138" y="23" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">학교 학습 222분</text>
+              <rect x="277" y="0" width="217" height="36" fill="#d97706"/>
+              <text x="385" y="23" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">방과후 174분</text>
+              <rect x="494" y="0" width="52" height="36" fill="#2563eb"/>
+              <text x="520" y="23" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">TV 42</text>
+              <rect x="546" y="0" width="218" height="36" fill="#dc2626"/>
+              <text x="655" y="23" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">디지털 매체 175분</text>
+              <rect x="764" y="0" width="36" height="36" fill="#0d9488"/>
+              <text x="782" y="23" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">29</text>
+              <rect x="800" y="0" width="39" height="36" fill="#8b5cf6"/>
+              <text x="819" y="23" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">31</text>
+            </g>
+
+            <rect x="80" y="120" width="760" height="30" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+            <text x="460" y="140" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">
+              ▶ 핵심 변화: 방과 후 학습(174분) + 디지털 매체(175분) = 349분 실내·화면 집중 | 실외+교제는 112분 → 60분으로 반감
+            </text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="era-card">
+            <div class="era-head"><span>1기 · 디지털 전환 시작</span><span class="era-tag">2000~2006</span></div>
+            <p>초고속 인터넷 보급과 주 5일 수업제 시범 도입으로 컴퓨터·게임 이용이 <strong>38분 → 78분(105.3%↑)</strong> 급증하고, 실외 놀이(62분 → 44분) 감소로 실내 여가가 시작됨.</p>
+          </div>
+          <div class="era-card">
+            <div class="era-head"><span>2기 · 스마트폰 대중화</span><span class="era-tag">2010~2015</span></div>
+            <p>모바일 영상 플랫폼 보급으로 장소 제약이 사라지면서 TV 시청(92분 → 75분)이 감소하고, <strong>스마트기기(95분 → 122분)</strong>가 TV를 제치고 핵심 여가 매체가 됨.</p>
+          </div>
+          <div class="era-card">
+            <div class="era-head"><span>3기 · AI·숏폼 상시 노출</span><span class="era-tag">2020~2026</span></div>
+            <p>원격수업·숏폼·생성형 AI 일상화로 디지털(<strong>175분</strong>)과 방과 후 학습(<strong>174분</strong>)이 정점에 달하고, 실외 활동(29분)·대면 교제(31분) 축소가 고착화됨.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 4 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: POLICY TIMELINE -->
+    <section class="slide" data-title="ADHD 지원 정책 및 DTx 타임라인">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 2 · 정책·제도화</span>
+          <h2>소아 ADHD 지원 정책 및 디지털 치료제(DTx) 제도화 흐름</h2>
+        </div>
+        <span class="s-source">2000~2026년 교육·보건 현장 보도 흐름</span>
+      </div>
+      <div class="s-body">
+        <div class="box">
+          <svg viewBox="0 0 920 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="145" x2="880" y2="145" stroke="#0f3d5e" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- 2000년대 -->
+            <circle cx="90" cy="145" r="9" fill="#64748b" stroke="#fff" stroke-width="2.5"/>
+            <line x1="90" y1="136" x2="90" y2="105" stroke="#64748b" stroke-width="2"/>
+            <rect x="15" y="12" width="150" height="93" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="90" y="34" font-size="12" font-weight="800" fill="#475569" text-anchor="middle">2000년대</text>
+            <text x="90" y="55" font-size="10.5" fill="#334155" text-anchor="middle">학교 행동·정서 지원</text>
+            <text x="90" y="72" font-size="10.5" fill="#334155" text-anchor="middle">및 일반 에듀테크·AI</text>
+            <text x="90" y="89" font-size="10.5" fill="#334155" text-anchor="middle">디지털교과서 논의</text>
+
+            <!-- 2022.04 -->
+            <circle cx="245" cy="145" r="9" fill="#0d9488" stroke="#fff" stroke-width="2.5"/>
+            <line x1="245" y1="154" x2="245" y2="182" stroke="#0d9488" stroke-width="2"/>
+            <rect x="150" y="182" width="190" height="95" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+            <text x="245" y="204" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">2022년 4월 (대구 실증)</text>
+            <text x="245" y="224" font-size="10.5" fill="#134e4a" text-anchor="middle">대구교육청·세브란스·경북대·</text>
+            <text x="245" y="241" font-size="10.5" fill="#134e4a" text-anchor="middle">하이 협력 초등생 DTx 실증</text>
+            <text x="245" y="261" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">▶ ADHD 지표 개선 확인</text>
+
+            <!-- 2025.09 -->
+            <circle cx="410" cy="145" r="9" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>
+            <line x1="410" y1="136" x2="410" y2="105" stroke="#2563eb" stroke-width="2"/>
+            <rect x="315" y="12" width="190" height="93" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="410" y="34" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2025년 9월 (국회 간담회)</text>
+            <text x="410" y="55" font-size="10.5" fill="#1e3a8a" text-anchor="middle">현직 초등 교사(푸른샘초 등)</text>
+            <text x="410" y="72" font-size="10.5" fill="#1e3a8a" text-anchor="middle">참여, 정서·행동위기 아동</text>
+            <text x="410" y="89" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">DTx 도입·법제화 필요 제기</text>
+
+            <!-- 2025.12 -->
+            <circle cx="570" cy="145" r="10" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+            <line x1="570" y1="155" x2="570" y2="182" stroke="#d97706" stroke-width="2"/>
+            <rect x="470" y="182" width="200" height="95" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="570" y="204" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle">2025년 12월 (제도화)</text>
+            <text x="570" y="224" font-size="10.5" fill="#78350f" text-anchor="middle">보건복지부 고시 개정</text>
+            <text x="570" y="241" font-size="10.5" fill="#78350f" text-anchor="middle">소아 ADHD 디지털 치료기기</text>
+            <text x="570" y="261" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle">▶ 혁신의료기술 등재</text>
+
+            <!-- 2026.02 -->
+            <circle cx="715" cy="145" r="9" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+            <line x1="715" y1="136" x2="715" y2="105" stroke="#dc2626" stroke-width="2"/>
+            <rect x="620" y="12" width="190" height="93" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="715" y="34" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">2026년 2월 (처방 개시)</text>
+            <text x="715" y="55" font-size="10.5" fill="#7f1d1d" text-anchor="middle">의료 현장 소아 ADHD 대상</text>
+            <text x="715" y="72" font-size="10.5" fill="#7f1d1d" text-anchor="middle">디지털 인지적 멀티태스킹</text>
+            <text x="715" y="89" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">▶ 디지털 훈련 처방 시작</text>
+
+            <!-- 2026.09 -->
+            <circle cx="845" cy="145" r="9" fill="#7c3aed" stroke="#fff" stroke-width="2.5"/>
+            <line x1="845" y1="154" x2="845" y2="182" stroke="#7c3aed" stroke-width="2"/>
+            <rect x="715" y="182" width="190" height="95" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+            <text x="810" y="204" font-size="12" font-weight="800" fill="#6d28d9" text-anchor="middle">2026년 9월 (전국 조사)</text>
+            <text x="810" y="224" font-size="10.5" fill="#4c1d95" text-anchor="middle">성평등가족부 약 1만 5,000명</text>
+            <text x="810" y="241" font-size="10.5" fill="#4c1d95" text-anchor="middle">생성형 AI 및 ADHD 치료제</text>
+            <text x="810" y="261" font-size="10.5" font-weight="800" fill="#6d28d9" text-anchor="middle">▶ 복용·입수 경로 첫 조사</text>
+          </svg>
+        </div>
+        <div class="callout warn">
+          <strong>학부모 팩트체크:</strong> 2000~2026년 공개 보도 기준 <strong>특정 AI 플랫폼이나 디지털 치료제를 전국 초등학교 ADHD 학생 전체에 일괄 적용·관리한 사업은 없습니다.</strong> 현재는 일부 교육청의 시범 실증과 의료기관 중심의 처방·연계 단계입니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 5 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DTx VS GENERAL APPS -->
+    <section class="slide" data-title="일반 앱 vs 디지털 치료기기(DTx)">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 2 · 정보 구분</span>
+          <h2>검증된 의료·교육 정보 구분하기: 일반 앱 vs 디지털 치료기기(DTx)</h2>
+        </div>
+        <span class="s-source">소아청소년과·정신건강의학과 전문의 및 학교 상담교사 상의 권장</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2" style="gap: 24px;">
+          <div class="box" style="background:#fef2f2; border-color:#fca5a5; padding:26px;">
+            <h3 style="font-size:21px; font-weight:800; color:#991b1b; margin-bottom:14px;">✕ 시중 일반 두뇌 게임 · 학습 앱</h3>
+            <ul style="padding-left:20px; font-size:15.5px; line-height:1.7; color:#334155;">
+              <li>보건당국의 심사나 의학적 검증 절차를 거치지 않은 오락·학습 목적 앱</li>
+              <li>단순 보상 자극이 강해 오히려 <strong>과몰입과 종료 갈등</strong>을 유발할 수 있음</li>
+              <li>자녀의 주의력·충동 조절 어려움에 대한 평가·치료 대안으로 의존 금물</li>
+            </ul>
+          </div>
+          <div class="box" style="background:#f0fdf4; border-color:#86efac; padding:26px;">
+            <h3 style="font-size:21px; font-weight:800; color:#166534; margin-bottom:14px;">✓ 소아 ADHD 디지털 치료기기 (DTx)</h3>
+            <ul style="padding-left:20px; font-size:15.5px; line-height:1.7; color:#334155;">
+              <li>보건복지부 고시 개정으로 <strong>혁신의료기술 등재(2025.12)</strong>된 과학적 인지 훈련</li>
+              <li><strong>2026년 2월부터</strong> 의료 현장에서 소아 ADHD 환자 대상 정식 처방 가능</li>
+              <li>약물 치료에 부담을 느끼는 부모가 전문의 상담 하에 선택할 수 있는 비약물 대안</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>상담 원칙:</strong> 인터넷 정보에만 의존하기보다 <strong>소아청소년과·정신건강의학과 전문의 및 학교 상담교사</strong>와 먼저 상의해 아이에게 맞는 지원 방법을 결정해야 합니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 6 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PARADIGM SHIFT -->
+    <section class="slide" data-title="해결의 출발점 · 관점 전환">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 3 · 관점 전환</span>
+          <h2>해결의 출발점: 자책에서 '환경 조율 + 과학적 지원'으로</h2>
+        </div>
+        <span class="s-source">학부모 특강 핵심 요약</span>
+      </div>
+      <div class="s-body">
+        <div class="box" style="padding: 28px;">
+          <svg viewBox="0 0 920 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="25" width="370" height="210" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+            <text x="205" y="65" font-size="18" font-weight="800" fill="#991b1b" text-anchor="middle">기존의 흔한 오해</text>
+            <text x="205" y="105" font-size="14.5" fill="#7f1d1d" text-anchor="middle">• 아이의 산만함·충동성 = "의지 부족"</text>
+            <text x="205" y="138" font-size="14.5" fill="#7f1d1d" text-anchor="middle">• "부모의 훈육 실패"로 자책</text>
+            <text x="205" y="171" font-size="14.5" fill="#7f1d1d" text-anchor="middle">• 일방적인 디지털 기기 압수 및 갈등</text>
+
+            <path d="M 410 130 L 490 130" stroke="#0f3d5e" stroke-width="6" fill="none"/>
+            <polygon points="485,116 512,130 485,144" fill="#0f3d5e"/>
+            <text x="458" y="108" font-size="15" font-weight="800" fill="#0f3d5e" text-anchor="middle">관점 전환</text>
+
+            <rect x="530" y="25" width="370" height="210" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+            <text x="715" y="65" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">효과적인 해결책</text>
+            <text x="715" y="105" font-size="14.5" fill="#14532d" text-anchor="middle">• 신체 활동↓ 화면 자극↑ 구조 변화 인식</text>
+            <text x="715" y="138" font-size="14.5" fill="#14532d" text-anchor="middle">• 뇌 발달 리듬을 회복시키는 환경 조율</text>
+            <text x="715" y="171" font-size="14.5" fill="#14532d" text-anchor="middle">• 생활 루틴 + 과학적 지원 도구(DTx) 결합</text>
+          </svg>
+        </div>
+        <div class="callout green">
+          <strong>핵심 마인드셋:</strong> 아이의 뇌 발달 리듬을 회복시켜 주는 <strong>환경 조율</strong>이 선행될 때, 가정 내 훈육과 전문적 지원 도구(DTx·상담)의 효과가 극대화됩니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 7 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 4 HOME SOLUTIONS -->
+    <section class="slide" data-title="1단계 · 가정 내 4대 양육 해결책">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 3 · 1단계 실천</span>
+          <h2>가정에서 오늘부터 실천하는 4가지 생활·양육 해결책</h2>
+        </div>
+        <span class="s-source">전두엽 각성 · 자기조절 경험 · 성취감 · 수면 리듬</span>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="sol-card">
+            <div class="sol-icon" style="background:#dcfce7;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><circle cx="12" cy="5" r="2"/><path d="M9 20l3-6 3 6M6 12l6-2 6 2M12 10v4"/></svg>
+            </div>
+            <div class="sol-body">
+              <h3>1. 하루 30분 이상 '실외·신체 놀이' 확보</h3>
+              <p>걷기, 줄넘기, 공놀이 같은 규칙적인 유산소 신체 활동은 전두엽의 각성과 자기조절 에너지를 높이는 가장 자연스럽고 강력한 회복 수단입니다.</p>
+              <span class="pill" style="background:#dcfce7;color:#166534;">매일 30분+ 유산소 활동</span>
+            </div>
+          </div>
+          <div class="sol-card">
+            <div class="sol-icon" style="background:#dbeafe;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            </div>
+            <div class="sol-body">
+              <h3>2. 일방적 금지 대신 '예측 가능한 디지털 규칙'</h3>
+              <p>무조건 빼앗기보다 사용 시간·목적·종료 시점을 아이와 합의하세요. 종료 5분 전 알림과 타이머를 활용해 스스로 멈추는 경험을 쌓게 합니다.</p>
+              <span class="pill">종료 5분 전 알림 + 타이머</span>
+            </div>
+          </div>
+          <div class="sol-card">
+            <div class="sol-icon" style="background:#fef3c7;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="sol-body">
+              <h3>3. 지시는 짧고 구체적으로, 한 번에 한 가지씩</h3>
+              <p>긴 훈계나 여러 지시를 한꺼번에 내리지 말고 눈을 맞춘 뒤 "책가방 정리하자"처럼 단계별로 명확하게 안내해 성취감을 높여 주세요.</p>
+              <span class="pill" style="background:#fef3c7;color:#92400e;">1회 1지시 · 눈 맞춤</span>
+            </div>
+          </div>
+          <div class="sol-card">
+            <div class="sol-icon" style="background:#f3e8ff;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <div class="sol-body">
+              <h3>4. 충분한 수면 리듬과 스크린 오프(Screen-Off)</h3>
+              <p>잠들기 최소 1시간 전에는 화면을 끄고 정적인 휴식을 확보하세요. 규칙적인 수면이 다음 날 집중 지속력과 감정 조절력을 지탱합니다.</p>
+              <span class="pill" style="background:#f3e8ff;color:#6b21a8;">취침 1시간 전 화면 종료</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 8 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: DTx HOME USAGE -->
+    <section class="slide" data-title="2단계 · DTx 가정 내 활용법">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 3 · 2단계 실천</span>
+          <h2>디지털 치료제(DTx)의 올바른 가정 내 활용 해결책</h2>
+        </div>
+        <span class="s-source">약물 치료 부담 시 비약물 인지 훈련 보조 수단</span>
+      </div>
+      <div class="s-body">
+        <div class="box" style="padding:24px;">
+          <svg viewBox="0 0 920 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="15" width="205" height="210" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <rect x="28" y="34" width="76" height="26" rx="13" fill="#1d4ed8"/>
+            <text x="66" y="51" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">권장 빈도</text>
+            <text x="112" y="96" font-size="20" font-weight="800" fill="#1e3a8a" text-anchor="middle">주 5회 · 15~25분</text>
+            <text x="112" y="130" font-size="12" fill="#334155" text-anchor="middle">정해진 시간에만 짧고</text>
+            <text x="112" y="150" font-size="12" fill="#334155" text-anchor="middle">규칙적인 루틴으로 참여</text>
+            <text x="112" y="192" font-size="11.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">✓ 중간 휴식으로 눈 피로 예방</text>
+
+            <polygon points="222,112 238,120 222,128" fill="#64748b"/>
+
+            <rect x="245" y="15" width="205" height="210" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+            <rect x="263" y="34" width="76" height="26" rx="13" fill="#15803d"/>
+            <text x="301" y="51" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">부모 태도</text>
+            <text x="347" y="96" font-size="18.5" font-weight="800" fill="#14532d" text-anchor="middle">과정 격려·자율 시도</text>
+            <text x="347" y="130" font-size="12" fill="#334155" text-anchor="middle">정답을 대신 알려주거나</text>
+            <text x="347" y="150" font-size="12" fill="#334155" text-anchor="middle">결과를 재촉하지 않기</text>
+            <text x="347" y="192" font-size="11.5" font-weight="800" fill="#15803d" text-anchor="middle">✓ 끝까지 시도하도록 지켜보기</text>
+
+            <polygon points="457,112 473,120 457,128" fill="#64748b"/>
+
+            <rect x="480" y="15" width="205" height="210" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+            <rect x="498" y="34" width="76" height="26" rx="13" fill="#d97706"/>
+            <text x="536" y="51" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">관찰 기록</text>
+            <text x="582" y="96" font-size="18.5" font-weight="800" fill="#78350f" text-anchor="middle">훈련 후 상태 메모</text>
+            <text x="582" y="130" font-size="12" fill="#334155" text-anchor="middle">• 집중 지속 여부 기록</text>
+            <text x="582" y="150" font-size="12" fill="#334155" text-anchor="middle">• 산만함 · 피로감 변화</text>
+            <text x="582" y="192" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">✓ 객관적 관찰 데이터 축적</text>
+
+            <polygon points="692,112 708,120 692,128" fill="#64748b"/>
+
+            <rect x="715" y="15" width="195" height="210" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+            <rect x="733" y="34" width="76" height="26" rx="13" fill="#6d28d9"/>
+            <text x="771" y="51" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">의료 연계</text>
+            <text x="812" y="96" font-size="18.5" font-weight="800" fill="#4c1d95" text-anchor="middle">전문의 상담 활용</text>
+            <text x="812" y="130" font-size="12" fill="#334155" text-anchor="middle">관찰 메모를 바탕으로</text>
+            <text x="812" y="150" font-size="12" fill="#334155" text-anchor="middle">맞춤형 치료·훈련 조정</text>
+            <text x="812" y="192" font-size="11.5" font-weight="800" fill="#6d28d9" text-anchor="middle">✓ 약물·DTx 균형 연계</text>
+          </svg>
+        </div>
+        <div class="callout">
+          <strong>핵심 포인트:</strong> 가정에서의 간단한 관찰 기록(집중 지속 여부, 산만함, 피로감)은 추후 전문의 상담 시 매우 유용한 객관적 자료가 됩니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 9 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ACTION MATRIX & CLOSING -->
+    <section class="slide" data-title="3단계 · 상황별 대응 및 마무리">
+      <div class="s-head">
+        <div>
+          <span class="s-badge">PART 3 · 3단계 연계</span>
+          <h2>상황별 맞춤 대응 매트릭스 및 학교·전문기관 연계</h2>
+        </div>
+        <span class="s-source">부모의 일관된 관찰과 전문의·학교와의 열린 소통</span>
+      </div>
+      <div class="s-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:23%;">가정 내 관찰 상황</th>
+              <th style="width:38%;">부모님의 우선 대응 방안 (가정)</th>
+              <th style="width:39%;">학교·전문기관 연계 해결책</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#b91c1c;">1. 디지털 기기 종료 시<br>잦은 갈등·짜증</strong></td>
+              <td>• 사전 합의된 사용 시간표와 시각적 타이머 적용<br>• 제시간 멈춤 시 즉각적·구체적 칭찬</td>
+              <td>• 미디어 사용 규칙표 일관성 유지<br>• 필요시 <strong>Wee클래스·청소년상담복지센터</strong> 부모 코칭 활용</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#b45309;">2. 과제 집중 어려움 및<br>잦은 실수·산만함</strong></td>
+              <td>• 학습·과제를 <strong>10~15분 단위</strong>로 작게 나누어 진행<br>• 한 단계 완료 후 짧은 신체 휴식 제공</td>
+              <td>• <strong>담임교사</strong>와 학습 태도·또래 관계 정기 공유<br>• 학교 내 정서·행동 지원 프로그램 확인</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#0f3d5e;">3. 주의력·충동 조절<br>어려움 지속</strong></td>
+              <td>• 일반 오락용 두뇌 게임 앱 의존 지양<br>• 수면·활동·행동 관찰 기록 체계적 정리</td>
+              <td>• <strong>소아청소년과·정신건강의학과 전문의</strong> 상담 평가<br>• 필요시 약물 치료 또는 <strong>디지털 치료제(DTx)</strong> 처방 연계</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout green" style="padding:18px 24px; font-size:16px;">
+          <strong>부모님께 드리는 핵심 당부:</strong> 디지털 도구와 제도는 아이를 돕는 <strong>'보조 수단'</strong>입니다. 가장 중요한 해결의 열쇠는 <strong>전문의·학교와의 열린 소통 속에서 아이의 작은 성장을 기다려 주는 부모님의 일관된 관찰과 지지</strong>입니다.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>디지털 시대 아동 생활시간 변화와 ADHD 지원·양육 가이드</span>
+        <span>Slide 10 / 10</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" id="prevBtn">← 이전</button>
+  <span class="counter" id="counter">1 / 10</span>
+  <button class="btn" id="nextBtn">다음 →</button>
+  <button class="btn" id="gridBtn">목록 (G)</button>
+  <button class="btn" id="fsBtn">전체화면 (F)</button>
+</div>
+
+<div class="overview" id="overview">
+  <div class="overview-head">
+    <h2>전체 슬라이드 목록 (클릭하여 이동)</h2>
+    <button class="btn" id="closeOvBtn">닫기 (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const deck = document.getElementById('deck');
+  const progressBar = document.getElementById('progressBar');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const overview = document.getElementById('overview');
+  const overviewGrid = document.getElementById('overviewGrid');
+  let current = 0;
+
+  function scaleDeck() {
+    const padX = 48, padY = 66;
+    const scaleX = (window.innerWidth - padX) / 1280;
+    const scaleY = (window.innerHeight - padY) / 720;
+    const scale = Math.min(scaleX, scaleY, 1.35);
+    deck.style.transform = `scale(${scale})`;
+  }
+
+  function showSlide(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    renderOverview();
+  }
+
+  function renderOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const item = document.createElement('div');
+      item.className = 'ov-item' + (i === current ? ' current' : '');
+      item.innerHTML = `<div class="ov-num">SLIDE ${i + 1}</div><div class="ov-title">${s.dataset.title || ''}</div>`;
+      item.onclick = () => { showSlide(i); overview.classList.remove('open'); };
+      overviewGrid.appendChild(item);
+    });
+  }
+
+  prevBtn.onclick = () => showSlide(current - 1);
+  nextBtn.onclick = () => showSlide(current + 1);
+  document.getElementById('gridBtn').onclick = () => overview.classList.toggle('open');
+  document.getElementById('closeOvBtn').onclick = () => overview.classList.remove('open');
+  document.getElementById('fsBtn').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); showSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); showSlide(current - 1);
+    } else if (e.key === 'Home') {
+      showSlide(0);
+    } else if (e.key === 'End') {
+      showSlide(slides.length - 1);
+    } else if (e.key.toLowerCase() === 'g') {
+      overview.classList.toggle('open');
+    } else if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } else if (e.key === 'Escape') {
+      overview.classList.remove('open');
+    }
+  });
+
+  window.addEventListener('resize', scaleDeck);
+  scaleDeck();
+  showSlide(0);
+</script>
+</body>
+</html>

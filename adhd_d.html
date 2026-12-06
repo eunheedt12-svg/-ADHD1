@@ -77,6 +77,29 @@
     color: var(--navy-dark);
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-gold);
+    color: var(--navy-dark);
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .home-btn:hover {
+    background: #fbbf24;
+    transform: translateY(-1px);
+  }
   .container {
     width: 100%;
     max-width: 920px;
@@ -351,9 +374,18 @@
     <h1>별빛 집중 탐험 · 소아 ADHD 자기조절 훈련 DTx 프로토타입</h1>
     <p>가정 내 체험 및 학부모 강의 시연용 인터랙티브 웹 미리보기</p>
   </div>
-  <div class="mode-tabs">
-    <button class="tab-btn active" id="tab-child" onclick="switchMode('child')">아동 훈련 모드</button>
-    <button class="tab-btn" id="tab-parent" onclick="switchMode('parent')">학부모 보호자 모드</button>
+  <div class="header-actions">
+    <a href="index.html" class="home-btn" aria-label="홈으로 이동">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      홈으로
+    </a>
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tab-child" onclick="switchMode('child')">아동 훈련 모드</button>
+      <button class="tab-btn" id="tab-parent" onclick="switchMode('parent')">학부모 보호자 모드</button>
+    </div>
   </div>
 </div>
 

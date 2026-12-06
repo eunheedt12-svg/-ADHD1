@@ -22,6 +22,7 @@
       <nav aria-label="주 메뉴">
         <ul class="nav-links" id="navLinks">
           <li><a href="#media">모션그래픽 &amp; PDF</a></li>
+          <li><a href="#html-docs">첨부 HTML 자료</a></li>
           <li><a href="#metrics">핵심 지표</a></li>
           <li><a href="#trends">생활시간 추이</a></li>
           <li><a href="#policy">정책·제도화</a></li>
@@ -97,9 +98,9 @@
             <h2 style="font-size: 1.35rem; font-weight: 800;">리포트 핵심 구성</h2>
             <ul class="contents-list">
               <li><span class="contents-num">01</span><span>모션그래픽 영상 &amp; 시각화 요약 PDF</span></li>
-              <li><span class="contents-num">02</span><span>2000~2026 아동 생활시간 변화 데이터</span></li>
-              <li><span class="contents-num">03</span><span>디지털 치료기기(DTx) 정책 및 실태조사</span></li>
-              <li><span class="contents-num">04</span><span>가정·학교·전문기관 4단계 실천 로드맵</span></li>
+              <li><span class="contents-num">02</span><span>DTx 앱 프로토타입(adhd_d.html) &amp; HTML 자료</span></li>
+              <li><span class="contents-num">03</span><span>2000~2026 아동 생활시간 변화 데이터</span></li>
+              <li><span class="contents-num">04</span><span>DTx 정책 &amp; 가정·학교 4단계 로드맵</span></li>
             </ul>
             <span class="dot-yellow" aria-hidden="true"></span>
           </div>
@@ -205,8 +206,89 @@
       </div>
     </section>
 
+    <!-- 2.5 Attached HTML Documents Viewer -->
+    <section class="section" id="html-docs">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="micro-label">ATTACHED HTML RESOURCES</span>
+          <h2 class="section-title">첨부 HTML 웹 발표자료 &amp; 홍보 포스터</h2>
+          <p class="section-desc">
+            Web1 폴더에 함께 첨부된 인터랙티브 HTML 발표자료와 학부모 특강 홍보 포스터를 페이지 안에서 바로 확인하거나 새 창에서 열 수 있습니다.
+          </p>
+        </div>
+
+        <div class="html-viewer-panel">
+          <div class="html-viewer-header">
+            <div class="html-tabs" role="tablist" aria-label="첨부 HTML 자료 선택">
+              <a
+                href="adhd_d.html"
+                class="html-tab-btn active"
+                title="DTx 앱 프로토타입 페이지로 이동"
+              >
+                DTx 앱 프로토타입 (adhd_d.html) ↗
+              </a>
+              <button
+                type="button"
+                class="html-tab-btn"
+                data-src="assets/ADHD_발표자료.html"
+                data-name="ADHD_발표자료.html"
+                role="tab"
+                aria-selected="true"
+              >
+                웹 발표자료 (ADHD_발표자료.html)
+              </button>
+              <button
+                type="button"
+                class="html-tab-btn"
+                data-src="assets/학부모_특강_홍보_포스터.html"
+                data-name="학부모_특강_홍보_포스터.html"
+                role="tab"
+                aria-selected="false"
+              >
+                학부모 특강 홍보 포스터 (HTML)
+              </button>
+            </div>
+
+            <div class="btn-group">
+              <a
+                id="htmlOpenNewBtn"
+                href="assets/ADHD_발표자료.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-charcoal btn-sm"
+              >
+                새 창에서 크게 열기
+              </a>
+              <a
+                id="htmlDownloadBtn"
+                href="assets/ADHD_발표자료.html"
+                download="ADHD_발표자료.html"
+                class="btn btn-yellow btn-sm"
+              >
+                HTML 다운로드
+              </a>
+            </div>
+          </div>
+
+          <div class="html-frame-wrap">
+            <iframe
+              id="htmlPreviewFrame"
+              src="assets/ADHD_발표자료.html"
+              title="첨부 HTML 자료 미리보기"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="html-viewer-footer">
+            <span>현재 미리보기 파일: <strong id="htmlCurrentName">ADHD_발표자료.html</strong></span>
+            <span>노란색 <strong>DTx 앱 프로토타입</strong> 버튼을 누르면 전용 페이지로 이동하며, 페이지 상단 홈 버튼으로 돌아올 수 있습니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. 5-Column Icon Grid (Pattern 3: Yellow <-> Charcoal Alternating Badges) -->
-    <section class="section" id="metrics">
+    <section class="section section-gray" id="metrics">
       <div class="container">
         <div class="section-header-center">
           <span class="micro-label">KEY INDICATORS</span>

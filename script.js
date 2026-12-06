@@ -67,6 +67,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Attached HTML viewer tab switching (only for iframe preview tabs)
+  const htmlTabs = document.querySelectorAll('button.html-tab-btn[data-src]');
+  const htmlFrame = document.getElementById('htmlPreviewFrame');
+  const htmlOpenNewBtn = document.getElementById('htmlOpenNewBtn');
+  const htmlDownloadBtn = document.getElementById('htmlDownloadBtn');
+  const htmlCurrentName = document.getElementById('htmlCurrentName');
+
+  if (htmlTabs.length && htmlFrame) {
+    htmlTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const src = tab.getAttribute('data-src');
+        const name = tab.getAttribute('data-name');
+        if (!src) return;
+
+        htmlTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        htmlFrame.src = src;
+        if (htmlOpenNewBtn) htmlOpenNewBtn.href = src;
+        if (htmlDownloadBtn) {
+          htmlDownloadBtn.href = src;
+          htmlDownloadBtn.setAttribute('download', name || 'document.html');
+        }
+        if (htmlCurrentName && name) htmlCurrentName.textContent = name;
+      });
+    });
+  }
+
   const sections = document.querySelectorAll('main section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
 
