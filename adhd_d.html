@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>별빛 집중 탐험 - 소아 ADHD·자기조절력 훈련 DTx 앱 프로토타입</title>
+<style>
+  :root {
+    --navy-dark: #102a43;
+    --navy-main: #1b365d;
+    --navy-light: #334e68;
+    --accent-gold: #f59e0b;
+    --accent-blue: #2563eb;
+    --accent-teal: #0d9488;
+    --bg-page: #f0f4f8;
+    --card-bg: #ffffff;
+    --text-main: #102a43;
+    --text-muted: #486581;
+    --border-color: #d9e2ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+  .header {
+    width: 100%;
+    max-width: 920px;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy-main));
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(16, 42, 67, 0.15);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-title h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 6px;
+  }
+  .header-title p {
+    font-size: 0.9rem;
+    color: #d9e2ec;
+  }
+  .mode-tabs {
+    display: flex;
+    background: rgba(255,255,255,0.12);
+    padding: 5px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #e2e8f0;
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--navy-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .container {
+    width: 100%;
+    max-width: 920px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Child Mode */
+  .tablet-frame {
+    background: var(--card-bg);
+    border: 6px solid var(--navy-dark);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-light);
+  }
+  .badge {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .game-stage {
+    background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%);
+    border-radius: 18px;
+    min-height: 360px;
+    padding: 28px 20px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+  .game-stage h2 {
+    font-size: 1.5rem;
+    color: #fde68a;
+    margin-bottom: 10px;
+  }
+  .game-stage p {
+    font-size: 1rem;
+    color: #e2e8f0;
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .rule-box {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .rule-item {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+  }
+  .star-btn {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: none;
+    font-size: 3.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 18px;
+    transition: transform 0.12s;
+    box-shadow: 0 0 30px rgba(255,255,255,0.25);
+  }
+  .star-btn:active { transform: scale(0.92); }
+  .star-blue { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; }
+  .star-yellow { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1e293b; }
+  .feedback-msg {
+    min-height: 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #6ee7b7;
+    margin-bottom: 12px;
+  }
+  .primary-btn {
+    background: var(--accent-gold);
+    color: #102a43;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  .primary-btn:hover { background: #fbbf24; }
+  .secondary-btn {
+    background: #e2e8f0;
+    color: var(--navy-dark);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .child-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Parent Mode */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.05);
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    color: var(--navy-main);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f4f8;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .stat-box strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+  }
+  .stat-box span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .week-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 110px;
+    padding: 12px 8px 0;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .bar {
+    width: 24px;
+    background: var(--navy-main);
+    border-radius: 6px 6px 0 0;
+  }
+  .bar.done { background: var(--accent-teal); }
+  .bar-col span { font-size: 0.78rem; color: var(--text-muted); }
+
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tag-chip {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--navy-light);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .tag-chip.selected {
+    background: var(--navy-main);
+    color: #fff;
+    border-color: var(--navy-main);
+  }
+  textarea {
+    width: 100%;
+    height: 82px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: none;
+    margin-bottom: 10px;
+  }
+  .notice-banner {
+    background: #eff6ff;
+    border-left: 4px solid var(--accent-blue);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: #1e3a8a;
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .saved-list {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .modal h3 { color: var(--navy-dark); margin-bottom: 12px; }
+  .modal p, .modal li { font-size: 0.92rem; line-height: 1.6; color: var(--text-main); }
+  .modal ul { padding-left: 18px; margin: 10px 0 18px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">
+    <h1>별빛 집중 탐험 · 소아 ADHD 자기조절 훈련 DTx 프로토타입</h1>
+    <p>가정 내 체험 및 학부모 강의 시연용 인터랙티브 웹 미리보기</p>
+  </div>
+  <div class="mode-tabs">
+    <button class="tab-btn active" id="tab-child" onclick="switchMode('child')">아동 훈련 모드</button>
+    <button class="tab-btn" id="tab-parent" onclick="switchMode('parent')">학부모 보호자 모드</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- 아동 훈련 모드 -->
+  <div class="panel active" id="panel-child">
+    <div class="tablet-frame">
+      <div class="status-bar">
+        <span>권장 루틴: 하루 20분 · 1단계 주의집중 탐험</span>
+        <span class="badge" id="score-badge">획득 별빛: 0개 · 진행 0/8</span>
+      </div>
+
+      <div class="game-stage" id="game-stage">
+        <h2>오늘의 집중 탐험을 시작할까요?</h2>
+        <p>하루 20분, 규칙을 잘 지키며 나만의 별빛 에너지를 모아봐요!<br>반짝이는 <strong>파란 별</strong>은 톡 누르고, <strong>노란 별</strong>이 나오면 잠깐 멈춰 기다려 주세요.</p>
+        <div class="rule-box">
+          <div class="rule-item">🔵 파란 별 등장 → 빠르게 클릭! (주의 집중)</div>
+          <div class="rule-item">🟡 노란 별 등장 → 누르지 않고 참기! (충동 조절)</div>
+        </div>
+        <button class="primary-btn" onclick="startGame()">탐험 시작하기</button>
+      </div>
+
+      <div class="child-controls">
+        <span style="font-size:0.85rem; color:#486581;">※ 보호자 안내: 정답을 재촉하지 말고 아이가 스스로 멈추고 선택하도록 지켜봐 주세요.</span>
+        <button class="secondary-btn" onclick="openRestModal()">10초 눈 휴식 안내 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 학부모 보호자 모드 -->
+  <div class="panel" id="panel-parent">
+    <div class="grid-2">
+      <div class="card">
+        <h3>주간 참여 루틴 리포트</h3>
+        <p style="font-size:0.88rem; color:#486581;">점수 변화보다 정해진 시간에 꾸준히 참여하는 생활 리듬이 더 중요합니다.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <strong id="weekly-count">4 / 5회</strong>
+            <span>이번 주 참여 일수</span>
+          </div>
+          <div class="stat-box">
+            <strong>19분</strong>
+            <span>일평균 집중 시간</span>
+          </div>
+          <div class="stat-box">
+            <strong>88%</strong>
+            <span>충동 억제 성공률</span>
+          </div>
+        </div>
+        <div class="week-bars">
+          <div class="bar-col"><div class="bar done" style="height:76px;"></div><span>월(20분)</span></div>
+          <div class="bar-col"><div class="bar done" style="height:72px;"></div><span>화(19분)</span></div>
+          <div class="bar-col"><div class="bar" style="height:16px;"></div><span>수(휴식)</span></div>
+          <div class="bar-col"><div class="bar done" style="height:76px;"></div><span>목(20분)</span></div>
+          <div class="bar-col"><div class="bar done" style="height:68px;"></div><span>금(18분)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>가정 내 보호자 관찰 기록</h3>
+        <p style="font-size:0.86rem; color:#486581; margin-bottom:10px;">오늘 훈련 중 아이의 모습과 반응을 간단히 체크해 주세요.</p>
+        <div class="tag-group" id="tag-group">
+          <button class="tag-chip selected" onclick="toggleTag(this)">#차분하게완료</button>
+          <button class="tag-chip" onclick="toggleTag(this)">#스스로해냄</button>
+          <button class="tag-chip" onclick="toggleTag(this)">#중간에산만함</button>
+          <button class="tag-chip" onclick="toggleTag(this)">#눈피로호소</button>
+          <button class="tag-chip" onclick="toggleTag(this)">#규칙잘지킴</button>
+        </div>
+        <textarea id="parent-note" placeholder="예: 처음 10분은 차분하게 집중했고, 노란 별이 나올 때 스스로 손을 멈추려고 노력함."></textarea>
+        <button class="primary-btn" style="width:100%; padding:10px;" onclick="saveObservation()">관찰 메모 저장하기</button>
+        <div class="saved-list" id="saved-list">최근 기록: [오늘] #차분하게완료 · 저녁 식사 후 20분 규칙적으로 참여 완료</div>
+      </div>
+    </div>
+
+    <div class="notice-banner">
+      <div>
+        <strong>의료·전문가 상담 연계 안내:</strong> 디지털 치료제(DTx)는 전문의 진료 및 행동·생활 관리와 병행할 때 가장 안전하고 효과적입니다.
+      </div>
+      <button class="primary-btn" style="padding:10px 18px; font-size:0.9rem;" onclick="openReportModal()">진료·상담용 관찰 리포트 미리보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 10초 눈 휴식 모달 -->
+<div class="modal-backdrop" id="rest-modal">
+  <div class="modal">
+    <h3>잠깐! 10초 동안 먼 곳을 보며 눈을 쉬어주세요</h3>
+    <p>화면 집중 훈련 중간에는 눈의 피로를 풀고 호흡을 고르는 짧은 휴식이 꼭 필요합니다.</p>
+    <ul>
+      <li>태블릿에서 눈을 떼고 창밖이나 3m 이상 먼 곳 바라보기</li>
+      <li>어깨 힘을 빼고 천천히 숨 들이마시고 내쉬기</li>
+      <li>눈이 피로하거나 짜증이 나면 무리하지 않고 다음 날 이어서 진행하기</li>
+    </ul>
+    <button class="primary-btn" style="width:100%;" onclick="closeModal('rest-modal')">확인하고 돌아가기</button>
+  </div>
+</div>
+
+<!-- 진료 상담용 리포트 모달 -->
+<div class="modal-backdrop" id="report-modal">
+  <div class="modal">
+    <h3>전문의 진료·상담용 가정 관찰 요약 리포트</h3>
+    <p style="color:#486581; margin-bottom:8px;">기간: 최근 7일 · 대상: 초등 학령기 아동 가정 시연 데이터</p>
+    <ul>
+      <li><strong>주간 루틴 이행:</strong> 주 5회 권장 중 4회 완료 (회당 평균 19분)</li>
+      <li><strong>주의집중·충동조절 반응:</strong> 파란 별 반응 정확도 양호, 노란 별 억제 과제에서 후반부 다소 급해지는 경향 관찰</li>
+      <li id="modal-note-item"><strong>보호자 관찰 메모:</strong> #차분하게완료 · 저녁 식사 후 20분 규칙적으로 참여 완료</li>
+    </ul>
+    <button class="primary-btn" style="width:100%;" onclick="closeModal('report-modal')">닫기</button>
+  </div>
+</div>
+
+<script>
+  let round = 0;
+  const maxRounds = 8;
+  let stars = 0;
+  let currentType = 'blue';
+  let timer = null;
+
+  function switchMode(mode) {
+    document.getElementById('tab-child').classList.toggle('active', mode === 'child');
+    document.getElementById('tab-parent').classList.toggle('active', mode === 'parent');
+    document.getElementById('panel-child').classList.toggle('active', mode === 'child');
+    document.getElementById('panel-parent').classList.toggle('active', mode === 'parent');
+  }
+
+  function updateBadge() {
+    document.getElementById('score-badge').textContent = `획득 별빛: ${stars}개 · 진행 ${round}/${maxRounds}`;
+  }
+
+  function startGame() {
+    round = 0;
+    stars = 0;
+    updateBadge();
+    nextRound();
+  }
+
+  function nextRound() {
+    clearTimeout(timer);
+    if (round >= maxRounds) {
+      finishGame();
+      return;
+    }
+    round++;
+    updateBadge();
+    currentType = Math.random() < 0.65 ? 'blue' : 'yellow';
+    const stage = document.getElementById('game-stage');
+    const isBlue = currentType === 'blue';
+    stage.innerHTML = `
+      <div style="font-size:0.95rem; color:#bae6fd; margin-bottom:6px;">미션 ${round} / ${maxRounds}</div>
+      <h2>${isBlue ? '파란 별이 나타났어요! 지금 눌러요!' : '노란 별이에요! 누르지 말고 잠깐 멈춰요!'}</h2>
+      <button class="star-btn ${isBlue ? 'star-blue' : 'star-yellow'}" onclick="handleStarClick()">★</button>
+      <div class="feedback-msg" id="feedback-msg"></div>
+    `;
+    timer = setTimeout(() => {
+      if (currentType === 'yellow') {
+        stars++;
+        updateBadge();
+        showFeedback('잠깐 멈춤 성공! 충동 조절을 아주 잘했어요 ✨', '#6ee7b7');
+      } else {
+        showFeedback('조금 늦었어요! 다음 파란 별을 집중해서 찾아봐요', '#fde68a');
+      }
+      setTimeout(nextRound, 950);
+    }, 2200);
+  }
+
+  function handleStarClick() {
+    clearTimeout(timer);
+    if (currentType === 'blue') {
+      stars++;
+      updateBadge();
+      showFeedback('좋아요! 정확하게 파란 별을 찾았어요 ⭐', '#6ee7b7');
+    } else {
+      showFeedback('앗! 노란 별일 때는 잠깐 멈춰 기다려 주세요', '#fca5a5');
+    }
+    setTimeout(nextRound, 950);
+  }
+
+  function showFeedback(text, color) {
+    const el = document.getElementById('feedback-msg');
+    if (el) {
+      el.textContent = text;
+      el.style.color = color;
+    }
+  }
+
+  function finishGame() {
+    const stage = document.getElementById('game-stage');
+    stage.innerHTML = `
+      <h2>오늘의 훈련 완료! 끝까지 해냈어요 🎉</h2>
+      <p>총 <strong>${stars}개</strong>의 별빛 에너지를 모았습니다.<br>서두르지 않고 차분하게 미션을 마친 점이 가장 멋져요!</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <button class="primary-btn" onclick="startGame()">다시 체험하기</button>
+        <button class="secondary-btn" onclick="switchMode('parent')">부모님 모드에서 기록하기</button>
+      </div>
+    `;
+  }
+
+  function toggleTag(btn) {
+    btn.classList.toggle('selected');
+  }
+
+  function saveObservation() {
+    const selected = Array.from(document.querySelectorAll('.tag-chip.selected')).map(b => b.textContent).join(' ');
+    const note = document.getElementById('parent-note').value.trim() || '규칙적인 시간에 스스로 훈련을 마침';
+    const summary = `[방금 저장] ${selected || '#관찰완료'} · ${note}`;
+    document.getElementById('saved-list').textContent = '최근 기록: ' + summary;
+    document.getElementById('modal-note-item').innerHTML = `<strong>보호자 관찰 메모:</strong> ${selected} · ${note}`;
+    alert('보호자 관찰 메모가 저장되었습니다.');
+  }
+
+  function openRestModal() {
+    document.getElementById('rest-modal').classList.add('open');
+  }
+  function openReportModal() {
+    document.getElementById('report-modal').classList.add('open');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+</script>
+</body>
+</html>
